@@ -114,7 +114,7 @@ ${g.sections.map((s, i) => `<h2>${esc(s.h)}</h2>${s.html}${i === 1 && g.projects
 <h2>Free guides from the studio</h2>${guides}
 <p class="note">${NOTE.replace('This article is', 'This page is')}</p></article></main>`;
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'Service', name: g.h1, description: g.description, url: SITE + g.path, provider: ORG, areaServed: ['Staten Island', 'New York City', 'New Jersey'] },
+    { '@context': 'https://schema.org', '@type': 'Service', name: g.h1, description: g.description, url: SITE + g.path, provider: ORG, areaServed: ['Staten Island', 'New York City', 'New Jersey'], ...(g.path === '/feasibility-study/' ? { offers: { '@type': 'Offer', price: '3000', priceCurrency: 'USD', description: 'Fixed fee for a single-family home. $1,500 is credited toward a design package.' } } : {}) },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: g.nav, item: SITE + g.path }] },
   ];
@@ -131,7 +131,7 @@ const FACTS = {
   summary: 'Design studio for home additions and renovations, interior design, custom cabinetry (design, supply and install), concept and construction drawing sets, and 3D rendering.',
   service_area: ['Staten Island', 'New York City', 'New Jersey', 'Remote, anywhere'],
   how_to_start: { step: 'Book a free 30-minute design consultation', url: SITE + '/campaign' },
-  lead_offer: { name: 'Feasibility Study', includes: ['Zoning and site review', 'Two to three layouts in 3D', 'Planning-level cost range for each layout', 'Review call'], fee: 'One fixed fee, confirmed on consultation; part is credited toward a design package' },
+  lead_offer: { name: 'Feasibility Study', includes: ['Zoning and site review', 'Two to three layouts in 3D', 'Planning-level cost range for each layout', 'Review call'], fee: '$3,000 fixed fee for a single-family home; $1,500 is credited toward a design package. Other property types are quoted on consultation.', price_usd: 3000, credit_usd: 1500 },
   services: pages.map((g) => ({ name: g.nav, url: SITE + g.path })),
   free_guides: [{ name: 'Design That Pays: The 2027 Home Value Guide', url: SITE + '/#guide' }, { name: '2027 Design Trends', url: SITE + '/#guide' }],
   blog: SITE + '/blog/',

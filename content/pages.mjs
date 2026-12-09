@@ -1,6 +1,6 @@
 // Service and location pages. scripts/build-blog.mjs turns each into a static page at `path`.
 // Rules: design studio only (never architect / architectural services / filed or sealed drawings);
-// no Feasibility Study price on the site; cabinet partner and contractors are never named;
+// the Feasibility Study price ($3,000 single-family, $1,500 credited) appears ONLY on the /feasibility-study/ page, facts.json and llms.txt; cabinet partner and contractors are never named;
 // only real projects already shown on the homepage; no invented numbers, timelines or reviews.
 
 const P_BASEMENT = { img: '/project2.jpeg', title: 'Basement renovation', place: 'Staten Island, New York', meta: '1,400 sq ft · Full interior design and build-out' };
@@ -14,20 +14,20 @@ export const pages = [
     nav: 'Feasibility Study',
     title: 'Feasibility Study for Home Additions & Renovations | Staten Island, NYC & NJ',
     h1: 'Feasibility Study for home additions and renovations',
-    description: 'A fixed-fee first step: a zoning and site review of your property, two to three layouts in 3D, and a planning-level cost range for each. Staten Island, NYC, New Jersey and remote.',
-    quick: 'A Feasibility Study tells you what your property allows, which layout works best and roughly what it will cost, before you pay for full design or sign with a contractor. Studio Visionary offers it for one fixed fee, with part of that fee credited toward your design package if you move forward.',
+    description: 'A fixed-fee first step, $3,000 for a single-family home with $1,500 credited toward your design package: a zoning and site review, two to three layouts in 3D, and a planning-level cost range for each.',
+    quick: 'A Feasibility Study tells you what your property allows, which layout works best and roughly what it will cost, before you pay for full design or sign with a contractor. Studio Visionary offers it for a fixed fee of $3,000 for a single-family home, and $1,500 of that is credited toward your design package if you move forward.',
     cta: 'study',
     sections: [
       { h: 'What you get', html: `<ul><li><strong>Zoning and site review.</strong> Setbacks, lot coverage, height limits, flood zones and any special district rules that apply to your lot.</li><li><strong>Two to three layouts in 3D,</strong> modelled on your actual house, so you can compare real options side by side.</li><li><strong>A planning-level cost range for each layout,</strong> so you can choose a direction and set a budget.</li><li><strong>A review call</strong> to walk through the options and what each one would take to build.</li></ul>` },
       { h: 'Who it is for', html: `<ul><li>Homeowners adding square footage, a second floor, a dormer or a garage conversion</li><li>Owners of small, corner, sloped or waterfront lots</li><li>Families deciding between renovating and moving</li><li>Buyers and investors who want to know what a property can become before they close</li><li>Anyone who wants contractors to price the same thing</li></ul>` },
       { h: 'How it works', html: `<ol><li><strong>Free consultation.</strong> Thirty minutes to understand the house and what you want from it.</li><li><strong>You send</strong> your property survey if you have one, photos of the house and a short wish list.</li><li><strong>We study the property</strong> and model the layouts.</li><li><strong>Review call.</strong> You see each option in 3D with its cost range and its trade-offs.</li><li><strong>You decide.</strong> Pick a layout, or decide not to build. Both are good outcomes.</li></ol>` },
-      { h: 'One fixed fee, partly credited back', html: `<p>The study is a fixed fee agreed before we start, so there is no hourly meter. If you continue with a Concept Design Set or an Interior Design package, part of the study fee is credited toward it. Ask for the current fee on your consultation.</p>` },
+      { h: 'What it costs', html: `<p><strong>$3,000 for a single-family home, with $1,500 credited toward your design package.</strong> The fee is fixed and agreed before we start, so there is no hourly meter. If you continue with a Concept Design Set or an Interior Design package, half of the study fee comes off it.</p><p>Multi-family, commercial and development properties are quoted on the consultation, because the zoning review is larger.</p>` },
       { h: 'What happens after', html: `<p>The layout you choose carries straight into design: a <a href="/blog/concept-set-vs-builder-set-vs-construction-set/">concept set, builder set or full construction set</a>, interiors, and <a href="/custom-cabinetry/staten-island/">custom cabinetry</a>. We can hand the drawings to the builder you already have, or stay with the project through construction alongside trusted contractor partners.</p>` },
       { h: 'What it is not', html: `<p>The Feasibility Study is a design and planning document. It is not a permit set or a construction set, and the cost ranges are planning estimates, not contractor bids. Permit requirements are set by your building department.</p>` },
     ],
     faqs: [
       { q: 'What is included in the Feasibility Study?', a: 'A zoning and site review of your property, two to three layouts modelled in 3D on your actual house, a planning-level cost range for each layout, and a review call.' },
-      { q: 'How much does the Feasibility Study cost?', a: 'It is one fixed fee agreed before work starts, and part of it is credited toward your design package if you move forward. The current fee is confirmed on your free consultation.' },
+      { q: 'How much does the Feasibility Study cost?', a: 'The Feasibility Study is a fixed fee of $3,000 for a single-family home. If you move forward, $1,500 of it is credited toward your design package. Multi-family, commercial and development properties are quoted on the free consultation.' },
       { q: 'Do I need a property survey?', a: 'It helps a great deal, because a survey shows your exact lot lines. If you do not have one, we can start from public records and flag what needs to be confirmed.' },
       { q: 'Can you do a study before I buy a property?', a: 'Yes. A pre-purchase study is done from public records, the listing, a survey if one is available, and a site visit or photos.' },
       { q: 'Do you work outside Staten Island?', a: 'Yes. Studies are produced remotely from your survey and photos, so we work with clients anywhere. Most projects are on Staten Island, across New York City and in New Jersey.' },
