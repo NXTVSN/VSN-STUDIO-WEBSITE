@@ -371,13 +371,10 @@ export default function App() {
           </div>
           <div className="flex items-center gap-8 text-[10px] font-bold tracking-widest uppercase">
             <button onClick={() => scrollTo('home')} className="hover:text-white/60 transition-colors hidden md:block">HOME</button>
-            <button onClick={() => scrollTo('projects')} className="hover:text-white/60 transition-colors hidden md:block">PROJECTS</button>
             <a href="/services/" className="hover:text-white/60 transition-colors hidden md:block">SERVICES</a>
             <a href="/portfolio/" className="hover:text-white/60 transition-colors hidden md:block">PORTFOLIO</a>
             <a href="/blog/" className="hover:text-white/60 transition-colors hidden md:block">BLOG</a>
             <button onClick={() => scrollTo('guide')} className="text-[#86A3D6] hover:text-[#a9c0e8] transition-colors hidden md:block whitespace-nowrap">GUIDES</button>
-            <button onClick={() => scrollTo('about')} className="hover:text-white/60 transition-colors hidden md:block">ABOUT</button>
-            <button onClick={() => scrollTo('gallery')} className="hover:text-white/60 transition-colors hidden md:block">OUR WORK</button>
             <button 
               onClick={() => setIsProjectStarterOpen(true)} 
               className="bg-[#0f2c59] text-white px-4 py-2 rounded-full hover:bg-[#1a3a6e] hover:shadow-[0_0_15px_rgba(15,44,89,0.5)] transition-all hidden md:block shadow-lg border border-[#1a3a6e]"
@@ -413,28 +410,10 @@ export default function App() {
               >
                 HOME
               </button>
-              <button 
-                onClick={() => { scrollTo('projects'); setIsMobileMenuOpen(false); }} 
-                className="text-left text-white/70 hover:text-white transition-colors"
-              >
-                PROJECTS
-              </button>
               <a href="/services/" className="text-left text-white/70 hover:text-white transition-colors">SERVICES</a>
               <a href="/portfolio/" className="text-left text-white/70 hover:text-white transition-colors">PORTFOLIO</a>
               <a href="/blog/" className="text-left text-white/70 hover:text-white transition-colors">BLOG</a>
               <button onClick={() => { scrollTo('guide'); setIsMobileMenuOpen(false); }} className="text-left text-[#86A3D6] transition-colors">FREE GUIDES</button>
-              <button 
-                onClick={() => { scrollTo('about'); setIsMobileMenuOpen(false); }} 
-                className="text-left text-white/70 hover:text-white transition-colors"
-              >
-                ABOUT
-              </button>
-              <button 
-                onClick={() => { scrollTo('gallery'); setIsMobileMenuOpen(false); }} 
-                className="text-left text-white/70 hover:text-white transition-colors"
-              >
-                OUR WORK
-              </button>
               <button 
                 onClick={() => { setIsProjectStarterOpen(true); setIsMobileMenuOpen(false); }} 
                 className="bg-[#0f2c59] text-white px-6 py-4 rounded-full hover:bg-[#1a3a6e] transition-all text-center mt-4 border border-[#1a3a6e]"
