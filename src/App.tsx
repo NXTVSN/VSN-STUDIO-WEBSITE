@@ -1031,6 +1031,7 @@ export default function App() {
           <footer className="col-span-2 md:col-span-12 mt-8 mb-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-white/40 tracking-widest uppercase">
             <p>&copy; {new Date().getFullYear()} Studio Visionary. All rights reserved.</p>
             <div className="flex gap-6">
+              <a href="/portfolio/#about" className="hover:text-white transition-colors">About</a>
               <a href="/blog/" className="hover:text-white transition-colors">Blog</a>
               <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy</a>
               <a href="/terms" className="hover:text-white transition-colors">Terms</a>
