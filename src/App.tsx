@@ -6,6 +6,8 @@
 import { motion, useScroll, useTransform, AnimatePresence, animate, useMotionValue } from 'motion/react';
 import { ArrowRight, Menu, ChevronLeft, ChevronRight, ArrowUpRight, Plus, Minus, X } from 'lucide-react';
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { TrendsGuide } from './components/TrendsGuide';
+import { DesignToBuild } from './components/DesignToBuild';
 import { QuizModal } from './components/QuizModal';
 import { Preloader } from './components/Preloader';
 
@@ -77,48 +79,82 @@ const GALLERY_SECTIONS = [
   { id: "10", image: "/archive/archive-10.jpeg", span: "col-span-1 md:col-span-1 row-span-1 md:row-span-1" }
 ];
 
-const SERVICES = [
+const SERVICES: { id: string; category: string; desc: string; tag?: string }[] = [
   {
     id: '01',
-    category: 'Concept Design',
-    desc: 'Initial architectural vision, massing concepts, and strategic design direction.',
-    image: 'https://picsum.photos/seed/conceptdesign/800/600',
-    prompt: 'A minimalist architectural concept design sketch, clean lines, modern residential building, blueprint style, high contrast, professional architectural visualization.'
+    category: 'Feasibility Study',
+    desc: 'The first step for an addition or major renovation: a zoning and site review, two to three layouts in 3D, and a planning-level cost range for each. One fixed fee, with part of it credited toward your design package when you move forward.'
   },
   {
     id: '02',
-    category: 'Space Planning & Layout',
-    desc: 'Functional planning, flow optimization, and spatial organization for sophisticated environments.',
-    image: 'https://picsum.photos/seed/spaceplanning/800/600',
-    prompt: 'Top-down view of a modern open-concept floor plan, architectural layout, clean minimal lines, monochrome with subtle shading, professional space planning.'
+    category: 'Concept Design Sets',
+    desc: 'Floor plans, elevations, 3D views, and material direction for additions, renovations, and new homes. A clear design to price with a builder and carry into permit drawings.'
   },
   {
     id: '03',
-    category: 'Architectural Visualization',
-    desc: 'Photorealistic 3D modeling allowing clients to experience spaces before construction.',
-    image: 'https://picsum.photos/seed/archviz/800/600',
-    prompt: 'Photorealistic 3D architectural rendering of a modern concrete and glass home exterior at twilight, warm interior lighting, hyper-realistic, high-end real estate.'
+    category: 'Interior Design',
+    desc: 'Moodboards, renderings, material selections, cabinetry and detail drawings, and a furniture schedule for a complete, buildable interior.'
   },
   {
     id: '04',
-    category: 'Architectural Drawings',
-    desc: 'Dimensioned plans, elevations, and sections to clearly direct contractors and builders.',
-    image: 'https://picsum.photos/seed/archdrawings/800/600',
-    prompt: 'Detailed architectural elevation drawing of a modern commercial building, technical lines, dimension lines, clean white background, professional drafting.'
+    category: 'Custom Cabinetry',
+    desc: 'Kitchens, pantries, built-ins, closets, and millwork made for your space. Designed as part of the room, supplied through our manufacturing partner, and installed: design, supply, and install from one team.'
   },
   {
     id: '05',
-    category: 'Presentation Packages',
-    desc: 'Comprehensive visual boards and renderings for client approvals and investor pitches.',
-    image: 'https://picsum.photos/seed/presentation/800/600',
-    prompt: 'A beautifully arranged architectural presentation board, material samples, concrete, wood, fabric swatches, and small architectural sketches, top-down flatlay, soft lighting.'
+    category: 'Construction Drawing Sets',
+    desc: 'Two levels: a builder set (plans and elevations to price and build a straightforward job) or a full construction set with sections, schedules, lighting and electrical layouts, and details.'
   },
   {
     id: '06',
-    category: 'Brand & Interior Design',
-    desc: 'End-to-end interior design, seamlessly translating brand identity into physical built spaces.',
-    image: 'https://picsum.photos/seed/branddesign/800/600',
-    prompt: 'A modern retail interior space with cohesive branding, sleek minimalist design, warm lighting, professional architectural photography.'
+    category: 'Architectural Visualization & 3D Rendering',
+    desc: 'Photorealistic renderings and 3D models that let you experience the space before construction begins.'
+  },
+  {
+    id: '07',
+    category: 'Commercial & Brand Spaces',
+    desc: 'Layout, look, and renderings for cafes, studios, offices, and retail, designed around your brand.'
+  },
+  {
+    id: '08',
+    category: 'Design Consultation & Advisory',
+    desc: 'On-site walk-throughs, written recommendations, and design guidance on selections and site decisions while your project is being built.'
+  },
+  {
+    id: '09',
+    category: 'Builder & Contractor Design Support',
+    desc: 'Concepts, drawings, and renderings that builders and contractors present to their own clients to win and plan the job.'
+  }
+];
+
+const FAQS = [
+  {
+    q: 'Will my project need a permit?',
+    a: 'Most additions and structural renovations do, and the requirements vary from town to town. The Feasibility Study covers what your property and your municipality are likely to ask for, so you know early and there are no surprises later.'
+  },
+  {
+    q: 'What is the Feasibility Study?',
+    a: 'A fixed-fee first step for an addition or major renovation. We review your zoning and site, model two to three layouts in 3D on your actual house, and give a planning-level cost range for each. You find out what is possible and roughly what it costs before committing to a full design.'
+  },
+  {
+    q: 'What happens after the study?',
+    a: 'You choose a layout, or decide not to build. If you move forward, part of the study fee is credited toward your Concept Design Set or Interior Design package.'
+  },
+  {
+    q: 'What is the difference between a concept set and a construction set?',
+    a: 'A concept set shows the design: plans, elevations, 3D views, and materials. A construction set adds the dimensions, sections, schedules, and details a builder needs to price and build it.'
+  },
+  {
+    q: 'Do you work with my builder?',
+    a: 'Yes. We can hand your set to the builder you already have, answer their questions, and stay on as design advisor through construction. If you do not have a builder, we work alongside trusted contractor partners to take the project from design through construction.'
+  },
+  {
+    q: 'Do you offer custom cabinetry?',
+    a: 'Yes. Custom cabinetry is offered as design, supply, and install: kitchens, pantries, built-ins, closets, and millwork, drawn as part of the room and delivered by one team.'
+  },
+  {
+    q: 'Where do you work?',
+    a: 'Anywhere. Design, drawings, and renderings are produced remotely from your survey, measurements, and photos. Most of our projects are on Staten Island, across New York City, and in New Jersey.'
   }
 ];
 
@@ -198,7 +234,7 @@ export default function App() {
   const [activeService, setActiveService] = useState(0);
   const [time, setTime] = useState(new Date().toLocaleTimeString('en-US', { hour12: false }));
   const [clientTypeIndex, setClientTypeIndex] = useState(0);
-  const [openService, setOpenService] = useState<string | null>(null);
+  const [openService, setOpenService] = useState<string | null>('01');
   const [activeProcessCard, setActiveProcessCard] = useState(0);
   const [generatedImages, setGeneratedImages] = useState<Record<string, string>>({});
   const [selectedGalleryImage, setSelectedGalleryImage] = useState<string | null>(null);
@@ -226,6 +262,9 @@ export default function App() {
 
   const handlePreloaderComplete = useCallback(() => {
     setIsLoading(false);
+    // Links like /#guide or /#services from the blog: scroll there once the page is visible.
+    const id = window.location.hash.slice(1);
+    if (id) window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 300);
   }, []);
   const [isProjectStarterOpen, setIsProjectStarterOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -309,7 +348,7 @@ export default function App() {
             <button onClick={() => scrollTo('home')} className="hover:text-white/60 transition-colors hidden md:block">HOME</button>
             <button onClick={() => scrollTo('projects')} className="hover:text-white/60 transition-colors hidden md:block">PROJECTS</button>
             <button onClick={() => scrollTo('services')} className="hover:text-white/60 transition-colors hidden md:block">SERVICES</button>
-            <button onClick={() => scrollTo('process')} className="hover:text-white/60 transition-colors hidden md:block">PROCESS</button>
+            <a href="/blog/" className="hover:text-white/60 transition-colors hidden md:block">BLOG</a>
             <button onClick={() => scrollTo('about')} className="hover:text-white/60 transition-colors hidden md:block">ABOUT</button>
             <button onClick={() => scrollTo('gallery')} className="hover:text-white/60 transition-colors hidden md:block">OUR WORK</button>
             <button 
@@ -359,12 +398,7 @@ export default function App() {
               >
                 SERVICES
               </button>
-              <button 
-                onClick={() => { scrollTo('process'); setIsMobileMenuOpen(false); }} 
-                className="text-left text-white/70 hover:text-white transition-colors"
-              >
-                PROCESS
-              </button>
+              <a href="/blog/" className="text-left text-white/70 hover:text-white transition-colors">BLOG</a>
               <button 
                 onClick={() => { scrollTo('about'); setIsMobileMenuOpen(false); }} 
                 className="text-left text-white/70 hover:text-white transition-colors"
@@ -421,7 +455,7 @@ export default function App() {
                   Start Your Project
                 </h2>
                 <p className="hidden md:block text-sm font-medium text-white/70 max-w-md mt-4">
-                  Engage with our studio to begin developing your architectural vision.
+                  Engage with our studio to begin developing your design vision.
                 </p>
               </div>
               <div className="flex items-center gap-2 md:gap-4 mt-0">
@@ -445,10 +479,10 @@ export default function App() {
                 </div>
               </div>
               <h1 className="text-xl md:text-5xl lg:text-6xl font-light tracking-tighter leading-[1.05] mb-4 md:mb-6">
-                Architecture,<br/>Identity,<br/>Experience
+                Space,<br/>Identity,<br/>Experience
               </h1>
               <p className="text-[10px] md:text-sm font-light text-white/50 leading-relaxed max-w-sm mb-4 md:mb-8">
-                A multidisciplinary studio fusing architectural design, visualization, and brand thinking. We partner with clients to design functional spaces driven by meaningful experiences.
+                A multidisciplinary design studio fusing spatial design, interiors, visualization, and brand thinking. We partner with clients to design functional spaces driven by meaningful experiences.
               </p>
               <p className="text-[8px] md:text-[9px] font-bold tracking-[0.2em] uppercase text-white/40">
                 Residential &bull; Commercial &bull; Branding
@@ -513,7 +547,7 @@ export default function App() {
                 Transforming ideas into buildable, thought-provoking spaces.
               </p>
               <p className="hidden md:block text-xs md:text-sm font-light text-white/50 leading-relaxed">
-                We combine architectural thinking with high-end visualization to design environments with absolute clarity before construction begins.
+                We combine spatial design thinking with high-end visualization to design environments with absolute clarity before construction begins.
               </p>
             </div>
           </div>
@@ -708,9 +742,12 @@ export default function App() {
                   >
                     <div className="flex items-center gap-4 md:gap-6">
                       <span className="text-sm font-medium text-black/40 group-hover:text-black transition-colors">{service.id}</span>
-                      <span className="text-lg md:text-xl font-medium tracking-tight uppercase">{service.category}</span>
+                      <span className="text-base md:text-xl font-medium tracking-tight uppercase">{service.category}</span>
                     </div>
-                    <div className="md:hidden">
+                    <div className="flex items-center gap-3 shrink-0 pl-3">
+                      {service.tag && (
+                        <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-[#0f2c59] text-white text-[10px] font-bold tracking-widest uppercase whitespace-nowrap">{service.tag}</span>
+                      )}
                       <ChevronRight className={`w-4 h-4 text-black/40 transition-transform ${openService === service.id ? 'rotate-90' : ''}`} />
                     </div>
                   </button>
@@ -720,7 +757,7 @@ export default function App() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        className="md:hidden px-14 pb-5 overflow-hidden text-xs text-black/60 font-medium tracking-wide leading-relaxed"
+                        className="pl-12 md:pl-[4.25rem] pr-6 md:pr-12 pb-5 overflow-hidden text-xs md:text-sm text-black/60 font-medium tracking-wide leading-relaxed"
                       >
                         {service.desc}
                       </motion.div>
@@ -768,7 +805,7 @@ export default function App() {
                 
                 <div className="flex justify-between items-end pointer-events-auto">
                   <div className="flex gap-2">
-                    <span className="px-3 py-1.5 rounded-full border border-white/30 backdrop-blur-md text-[10px] uppercase tracking-widest font-medium text-white">Architecture</span>
+                    <span className="px-3 py-1.5 rounded-full border border-white/30 backdrop-blur-md text-[10px] uppercase tracking-widest font-medium text-white">Concept Design</span>
                     <span className="px-3 py-1.5 rounded-full border border-white/30 backdrop-blur-md text-[10px] uppercase tracking-widest font-medium text-white">Interior</span>
                   </div>
                   
@@ -792,6 +829,12 @@ export default function App() {
             </div>
           </motion.section>
 
+          {/* Study -> design -> build path, plus latest articles */}
+          <DesignToBuild onStart={() => setIsProjectStarterOpen(true)} />
+
+          {/* Free guides (lead magnets) */}
+          <TrendsGuide />
+
           {/* Process, Client Types & Deliverables Section */}
           <motion.section 
             id="process"
@@ -807,7 +850,7 @@ export default function App() {
                 How We Turn Vision Into Built Environments
               </h2>
               <p className="text-base md:text-lg font-light text-white/60 leading-relaxed">
-                Architecture, brand thinking, and visualization working together to shape meaningful spaces.
+                Design, brand thinking, and visualization working together to shape meaningful spaces.
               </p>
             </div>
 
@@ -830,7 +873,7 @@ export default function App() {
                       { step: '02', title: 'Concept', desc: 'Translating ideas into spatial form and layout strategy.' },
                       { step: '03', title: 'Visualization', desc: 'Crafting photorealistic renderings to experience the space.' },
                       { step: '04', title: 'Refinement', desc: 'Perfecting materials, proportions, and lighting.' },
-                      { step: '05', title: 'Deliverables', desc: 'Generating final drawings to guide construction.' }
+                      { step: '05', title: 'Deliverables', desc: 'Delivering the design and drawing set your builder works from.' }
                     ].map((item) => (
                       <div key={item.step} className="flex gap-6">
                         <div className="text-xl md:text-2xl font-mono font-medium text-white/30 pt-0.5 transition-colors duration-500 group-hover:text-white/50">{item.step}</div>
@@ -877,10 +920,10 @@ export default function App() {
                     {[
                       'Concept Floor Plans',
                       '3D Massing Models',
-                      'Exterior Architectural Renderings',
+                      'Exterior Renderings',
                       'Interior Spatial Visualizations',
                       'Design Presentation Boards',
-                      'Dimensioned Architectural Drawings'
+                      'Dimensioned Drawing Sets'
                     ].map((item, i) => (
                       <li key={i} className="flex items-center gap-4 text-base font-medium text-white/70 transition-colors duration-500 group-hover:text-white/90">
                         <div className="w-1.5 h-1.5 rounded-full bg-white/30 transition-colors duration-500 group-hover:bg-white/60" />
@@ -890,6 +933,37 @@ export default function App() {
                   </ul>
                 </div>
               </div>
+            </div>
+          </motion.section>
+
+          {/* FAQ */}
+          <motion.section
+            id="faq"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="mt-8 col-span-2 md:col-span-12 bg-[#121212] rounded-[2rem] border border-white/5 p-6 md:p-12 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-8"
+          >
+            <div className="md:col-span-4">
+              <div className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold tracking-widest uppercase text-white/70 inline-block mb-6">
+                QUESTIONS
+              </div>
+              <h2 className="text-3xl md:text-4xl font-medium tracking-tight mb-4">Before you start</h2>
+              <p className="text-sm md:text-base font-light text-white/50 leading-relaxed max-w-sm">
+                Straight answers on how the studio works and what to expect at each step.
+              </p>
+            </div>
+            <div className="md:col-span-8 border-t border-white/10">
+              {FAQS.map((item) => (
+                <details key={item.q} className="group border-b border-white/10">
+                  <summary className="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <span className="text-base md:text-lg font-medium tracking-tight">{item.q}</span>
+                    <ChevronRight className="w-4 h-4 text-white/40 shrink-0 transition-transform group-open:rotate-90" />
+                  </summary>
+                  <p className="pb-6 pr-8 text-sm md:text-base font-light text-white/60 leading-relaxed max-w-3xl">{item.a}</p>
+                </details>
+              ))}
             </div>
           </motion.section>
 
@@ -939,6 +1013,7 @@ export default function App() {
           <footer className="col-span-2 md:col-span-12 mt-12 mb-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-white/40 tracking-widest uppercase">
             <p>&copy; {new Date().getFullYear()} Studio Visionary. All rights reserved.</p>
             <div className="flex gap-6">
+              <a href="/blog/" className="hover:text-white transition-colors">Blog</a>
               <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy</a>
               <a href="/terms" className="hover:text-white transition-colors">Terms</a>
               <a href="https://www.instagram.com/noahvilleroel/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a>

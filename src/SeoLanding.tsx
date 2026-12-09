@@ -5,15 +5,15 @@ import { QuizFunnel } from './components/QuizFunnel';
 
 export default function SeoLanding() {
   useEffect(() => {
-    document.title = "Free Design Consultation & Quote | Studio Visionary";
+    document.title = "Free Design Consultation | Additions, Renovations, Interiors & Custom Cabinetry | Studio Visionary";
     
     const metaDesc = document.createElement('meta');
     metaDesc.name = "description";
-    metaDesc.content = "Leading architectural firm specializing in modern home renovation, custom interior design, commercial construction, real estate development, and branding.";
+    metaDesc.content = "Book a free 30-minute design consultation. Feasibility studies, home additions and renovations, interior design, custom cabinetry (design, supply and install), and 3D visualization. Staten Island, NYC, New Jersey and remote.";
     document.head.appendChild(metaDesc);
     const metaKeywords = document.createElement('meta');
     metaKeywords.name = "keywords";
-    metaKeywords.content = "architectural design, interior design, home renovation, custom home builders, commercial construction, real estate development, spatial branding, architectural visualization, 3D rendering, modern architecture, luxury home remodeling";
+    metaKeywords.content = "interior design, home renovation design, home addition design, feasibility study, custom cabinetry, kitchen design, Staten Island, NYC, New Jersey, concept design, residential design, commercial interior design, spatial branding, 3D rendering, 3D visualization, luxury home remodeling design";
     document.head.appendChild(metaKeywords);
     
     return () => {
@@ -45,6 +45,8 @@ export default function SeoLanding() {
             STUDIO VISIONARY
           </div>
           <div className="flex gap-4 text-[10px] font-bold tracking-widest uppercase text-white/50">
+            <a href="/" className="hover:text-white transition-colors">Home</a>
+            <a href="/blog/" className="hover:text-white transition-colors">Blog</a>
             <a href="https://www.instagram.com/noahvilleroel/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a>
             <a href="https://www.linkedin.com/in/noahvilleroel/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
           </div>
@@ -55,33 +57,43 @@ export default function SeoLanding() {
         <section className="w-full max-w-[1400px] mx-auto p-6 md:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start min-h-[80vh]">
           <div className="flex flex-col pt-4 lg:pt-12">
             <div className="self-start px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold tracking-widest uppercase text-white/70 mb-6">
-              Planning a renovation or new build?
+              Planning an addition, renovation or new interior?
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tighter mb-6 leading-[1.1] text-[#1a3a6e]">
               Get a Free 30-Minute Design Consultation + Initial Quote
             </h1>
             <p className="text-lg text-white/50 font-light mb-10 max-w-xl">
-              Tell us about your project in 3 quick taps. We'll review your answers before the call and come prepared with ideas, a timeline, and an initial quote — free.
+              Tell us about your project in 3 quick taps. We'll review your answers before the call and come prepared with ideas, a realistic path from design to construction, and an initial quote. Free.
             </p>
             
             <ul className="space-y-4">
               <li className="flex items-center gap-3 text-white/80 font-light">
                 <CheckCircle2 className="w-5 h-5 text-white/40 shrink-0" />
-                <span>Free 30-minute consultation with the studio</span>
+                <span>Free 30-minute consultation with the studio founder</span>
               </li>
               <li className="flex items-center gap-3 text-white/80 font-light">
                 <CheckCircle2 className="w-5 h-5 text-white/40 shrink-0" />
-                <span>Initial quote prepared after your call</span>
+                <span>Feasibility Study: know what your property allows and what it costs before you commit</span>
               </li>
               <li className="flex items-center gap-3 text-white/80 font-light">
                 <CheckCircle2 className="w-5 h-5 text-white/40 shrink-0" />
-                <span>Residential, commercial, and brand-driven spaces</span>
+                <span>Interior design and custom cabinetry, designed, supplied, and installed</span>
               </li>
               <li className="flex items-center gap-3 text-white/80 font-light">
                 <CheckCircle2 className="w-5 h-5 text-white/40 shrink-0" />
-                <span>3D architectural visualization expertise</span>
+                <span>From design through construction with trusted contractor partners</span>
               </li>
             </ul>
+            <div className="mt-10 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-xl">
+              {[['01', 'Study', 'What is possible, and what it costs'], ['02', 'Design', 'Drawings, interiors, cabinetry'], ['03', 'Build', 'With contractor partners']].map(([n, t, d]) => (
+                <div key={n}>
+                  <div className="text-[10px] font-bold tracking-widest text-[#86A3D6] mb-2">{n}</div>
+                  <div className="text-base font-medium mb-1">{t}</div>
+                  <div className="text-xs font-light text-white/50 leading-relaxed">{d}</div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-xs font-light text-white/40 max-w-xl">Serving Staten Island, New York City, and New Jersey in person, and clients anywhere remotely.</p>
           </div>
           
           <div className="w-full">

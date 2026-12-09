@@ -70,7 +70,7 @@ const DEFAULT_SETTINGS = {
   website: "vsndesignstudio.com",
   address: "",
   calendly: "https://calendly.com/nextvisionarydesign/30min",
-  proposal_intro: "Thank you for the opportunity to collaborate on your project. This proposal outlines the scope of architectural design services, the phases of work, and the associated fees.",
+  proposal_intro: "Thank you for the opportunity to collaborate on your project. This proposal outlines the scope of design services, the phases of work, and the associated fees.",
   proposal_terms: "Fees are invoiced at the completion of each phase unless otherwise noted. A retainer equal to the first phase fee is due upon acceptance and is credited toward the final invoice. Additional services beyond the scope described (including significant design changes after approval, additional meetings, or agency resubmittals) are billed hourly or by separate agreement. Reimbursable expenses (printing, permit fees, consultants, travel) are billed at cost. This proposal is valid for 30 days.",
   default_phases: [
     { name: "Pre-Design & Site Analysis", desc: "Site visit, existing conditions, code & zoning review, program development.", fee: 0 },
@@ -317,7 +317,7 @@ const collections = {
       const s = { ...DEFAULT_SETTINGS, ...db.settings };
       return {
         id: `prop_${uid()}`, number: nextProposalNumber(db), token: shortToken(),
-        title: str(b.title, 200) || "Architectural Design Services", client: pickClient(b.client), project_address: str(b.project_address, 400),
+        title: str(b.title, 200) || "Design Services", client: pickClient(b.client), project_address: str(b.project_address, 400),
         project_summary: str(b.project_summary, 3000), intro: str(b.intro) || s.proposal_intro,
         phases: b.phases ? sanitizePhases(b.phases) : s.default_phases.map((p) => ({ ...p })), scope: sanitizeList(b.scope), deliverables: sanitizeList(b.deliverables),
         exclusions: str(b.exclusions) || s.default_exclusions, terms: str(b.terms) || s.proposal_terms,

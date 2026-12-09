@@ -34,14 +34,14 @@ export default function TermsOfService() {
           <section>
             <h2 className="text-xl text-white font-medium mb-4">2. Consultations and Quotes</h2>
             <p>
-              Our free 30-minute design consultations and initial quotes are provided for informational and planning purposes only. They do not constitute a legally binding contract to perform architectural or design work until a formal agreement is signed by both parties. Studio Visionary reserves the right to decline projects or consultations at our discretion.
+              Our free 30-minute design consultations and initial quotes are provided for informational and planning purposes only. They do not constitute a legally binding contract to perform design work until a formal agreement is signed by both parties. Studio Visionary provides design services and does not provide licensed architecture or engineering services. Permit, licensing, and building code requirements vary by municipality, and the client is responsible for engaging any licensed professional a project requires. Studio Visionary reserves the right to decline projects or consultations at our discretion.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl text-white font-medium mb-4">3. Intellectual Property</h2>
             <p>
-              All content on this website, including but not limited to 3D architectural visualizations, conceptual imagery, text, graphics, logos, and digital downloads, is the property of Studio Visionary and is protected by international copyright and intellectual property laws. You may not reproduce, distribute, or use these materials for commercial purposes without our express written consent.
+              All content on this website, including but not limited to 3D visualizations, conceptual imagery, text, graphics, logos, and digital downloads, is the property of Studio Visionary and is protected by international copyright and intellectual property laws. You may not reproduce, distribute, or use these materials for commercial purposes without our express written consent.
             </p>
           </section>
 

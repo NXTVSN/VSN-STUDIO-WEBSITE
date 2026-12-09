@@ -4,11 +4,13 @@ import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { submitNetlifyForm, trackPixel } from '../lib/submitForm';
 
 const PROJECT_TYPES = [
-  'Home Renovation',
-  'Custom Home / New Build',
+  'Home Addition',
+  'Renovation / Remodel',
+  'Interior Design',
+  'Custom Cabinetry',
+  'New Home Build',
   'Commercial Space',
-  'Interior & Branding',
-  'Visual Package'
+  '3D Renderings'
 ];
 
 const BUDGETS = [
