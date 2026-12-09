@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { submitNetlifyForm } from '../lib/submitForm';
 
-const GUIDES = [
+export const GUIDES = [
   {
     key: 'value-guide',
     label: 'THE 2027 HOME VALUE GUIDE',

@@ -6,6 +6,7 @@ import ThankYou from './ThankYou.tsx';
 import PrivacyPolicy from './PrivacyPolicy.tsx';
 import TermsOfService from './TermsOfService.tsx';
 import Contact from './Contact.tsx';
+import Guides from './Guides.tsx';
 import './index.css';
 
 // Tolerate a trailing slash (/campaign/ behaves like /campaign).
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
      path === '/privacy-policy' ? <PrivacyPolicy /> : 
      path === '/terms' ? <TermsOfService /> : 
      path === '/contact' ? <Contact /> : 
+     path === '/guides' ? <Guides /> : 
      <App />}
   </StrictMode>,
 );

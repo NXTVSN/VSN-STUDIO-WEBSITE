@@ -8,6 +8,7 @@ import { ArrowRight, Menu, ChevronLeft, ChevronRight, ArrowUpRight, Plus, Minus,
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { TrendsGuide } from './components/TrendsGuide';
 import { DesignToBuild } from './components/DesignToBuild';
+import { GuidePopup } from './components/GuidePopup';
 import { QuizModal } from './components/QuizModal';
 import { Preloader } from './components/Preloader';
 
@@ -360,6 +361,8 @@ export default function App() {
         {isLoading && <Preloader onComplete={handlePreloaderComplete} />}
       </AnimatePresence>
 
+      <GuidePopup ready={!isLoading} blocked={isProjectStarterOpen} />
+
       {/* Floating Glass Navigation */}
       <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-[60] w-[90%] max-w-5xl">
         <div className="flex items-center justify-between px-6 py-4 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full shadow-2xl">
@@ -371,7 +374,7 @@ export default function App() {
             <button onClick={() => scrollTo('projects')} className="hover:text-white/60 transition-colors hidden md:block">PROJECTS</button>
             <a href="/services/" className="hover:text-white/60 transition-colors hidden md:block">SERVICES</a>
             <a href="/blog/" className="hover:text-white/60 transition-colors hidden md:block">BLOG</a>
-            <button onClick={() => scrollTo('guide')} className="text-[#86A3D6] hover:text-white transition-colors hidden md:block">FREE GUIDES</button>
+            <button onClick={() => scrollTo('guide')} className="text-[#86A3D6] hover:text-white transition-colors hidden md:block whitespace-nowrap">GUIDES</button>
             <button onClick={() => scrollTo('about')} className="hover:text-white/60 transition-colors hidden md:block">ABOUT</button>
             <button onClick={() => scrollTo('gallery')} className="hover:text-white/60 transition-colors hidden md:block">OUR WORK</button>
             <button 
@@ -703,6 +706,9 @@ export default function App() {
             </div>
           </motion.div>
 
+          {/* Free guides (lead magnets), directly under the hero */}
+          <TrendsGuide />
+
           {/* Services Section */}
           <motion.section 
             id="services"
@@ -853,9 +859,6 @@ export default function App() {
 
           {/* Study -> design -> build path, plus latest articles */}
           <DesignToBuild onStart={() => setIsProjectStarterOpen(true)} />
-
-          {/* Free guides (lead magnets) */}
-          <TrendsGuide />
 
           {/* Process, Client Types & Deliverables Section */}
           <motion.section 

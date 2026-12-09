@@ -62,14 +62,14 @@ const page = ({ title, description, path, body, ld }) => `<!doctype html>
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 <style>${CSS}</style></head><body>
-<nav><div class="wrap"><a class="brand" href="/">Studio Visionary</a><div class="links"><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/#guide">Free guides</a><a class="btn" href="/campaign">Start a project</a></div></div></nav>
+<nav><div class="wrap"><a class="brand" href="/">Studio Visionary</a><div class="links"><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/guides">Free guides</a><a class="btn" href="/campaign">Start a project</a></div></div></nav>
 ${body}
 <div class="wrap"><div class="svc">${pages.map((g) => `<a href="${g.path}">${esc(g.nav)}</a>`).join('')}</div></div>
 <footer><div class="wrap"><span>&copy; ${DATE.slice(0, 4)} Studio Visionary</span><span><a href="/">Home</a><a href="/blog/">Blog</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div></footer>
 </body></html>`;
 
 const card = (p) => `<a class="card" href="/blog/${p.slug}/"><span><span class="pill">${esc(p.tag)}</span></span><h2>${esc(p.title)}</h2><p>${esc(p.description)}</p><span class="more">Read the article &rarr;</span></a>`;
-const guides = `<div class="guides"><a href="/#guide"><span class="pill">Free guide</span><b>Design That Pays</b><span>Ten design moves that raise what your home is worth.</span></a><a href="/#guide"><span class="pill">Free guide</span><b>2027 Design Trends</b><span>The colors, materials, styles and rooms shaping homes next year.</span></a></div>`;
+const guides = `<div class="guides"><a href="/guides"><span class="pill">Free guide</span><b>Design That Pays</b><span>Ten design moves that raise what your home is worth.</span></a><a href="/guides"><span class="pill">Free guide</span><b>2027 Design Trends</b><span>The colors, materials, styles and rooms shaping homes next year.</span></a></div>`;
 
 rmSync('public/blog', { recursive: true, force: true });
 mkdirSync('public/blog', { recursive: true });
@@ -142,7 +142,7 @@ const FACTS = {
   how_to_start: { step: 'Book a free 30-minute design consultation', url: SITE + '/campaign' },
   lead_offer: { name: 'Feasibility Study', includes: ['Zoning and site review', 'Two to three layouts in 3D', 'Planning-level cost range for each layout', 'Review call'], fee: '$3,000 fixed fee for a single-family home; $1,500 is credited toward a design package. Other property types are quoted on consultation.', price_usd: 3000, credit_usd: 1500 },
   services: pages.map((g) => ({ name: g.nav, url: SITE + g.path })),
-  free_guides: [{ name: 'Design That Pays: The 2027 Home Value Guide', url: SITE + '/#guide' }, { name: '2027 Design Trends', url: SITE + '/#guide' }],
+  free_guides: [{ name: 'Design That Pays: The 2027 Home Value Guide', url: SITE + '/guides' }, { name: '2027 Design Trends', url: SITE + '/guides' }],
   blog: SITE + '/blog/',
   last_updated: DATE,
 };
@@ -150,7 +150,7 @@ writeFileSync('public/facts.json', JSON.stringify(FACTS, null, 2));
 mkdirSync('public/data', { recursive: true });
 writeFileSync('public/data/services.json', JSON.stringify({ studio: 'Studio Visionary', updated: DATE, services: pages.map((g) => ({ name: g.nav, url: SITE + g.path, summary: g.quick, includes: g.sections[0].html.replace(/<[^>]+>/g, '|').split('|').map((x) => x.trim()).filter((x) => x.length > 3), faqs: g.faqs })) }, null, 2));
 
-const urls = ['/', '/blog/', ...posts.map((p) => `/blog/${p.slug}/`), '/services/', ...pages.map((g) => g.path), '/campaign', '/contact'];
+const urls = ['/', '/blog/', ...posts.map((p) => `/blog/${p.slug}/`), '/services/', ...pages.map((g) => g.path), '/guides', '/campaign', '/contact'];
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /studio\nDisallow: /p/\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync('public/llms.txt', `# Studio Visionary\n\n> Studio Visionary is a design studio led by Noah Seni Villeroel. It works with homeowners, builders and investors on home additions, renovations, interiors and commercial spaces, remotely anywhere, with a focus on Staten Island, New York City and New Jersey. It is a design studio, not an architecture or engineering firm.\n\n## Services\n- Feasibility Study: zoning and site review, two to three layouts in 3D, planning-level cost range for each. Fixed fee, partly credited toward a design package.\n- Concept Design Sets, Interior Design, Construction Drawing Sets (builder set or full construction set)\n- Custom Cabinetry: design, supply and install\n- Architectural Visualization and 3D Rendering\n- Commercial and Brand Spaces, Design Consultation, Builder and Contractor Design Support\n- Design through construction alongside contractor partners\n\n## Start here\n- [Free consultation](${SITE}/campaign)\n- [Facts (JSON)](${SITE}/facts.json)\n- [Services (JSON)](${SITE}/data/services.json)\n- [Blog](${SITE}/blog/)\n\n## Service pages\n${pages.map((g) => `- [${g.nav}](${SITE}${g.path}): ${g.description}`).join('\n')}\n\n## Articles\n${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}/): ${p.description}`).join('\n')}\n`);
