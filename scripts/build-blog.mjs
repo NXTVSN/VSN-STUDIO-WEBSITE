@@ -1,13 +1,14 @@
 // Generates the static blog (public/blog/**), sitemap.xml, robots.txt and llms.txt.
 // Static HTML so search engines and AI assistants can read every post without running JavaScript.
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { postsA } from '../content/blog/posts-a.mjs';
 import { postsB } from '../content/blog/posts-b.mjs';
+import { postsC } from '../content/blog/posts-c.mjs';
 import { pages, quickAnswers } from '../content/pages.mjs';
 
 const SITE = 'https://vsndesignstudio.com';
 const DATE = '2026-12-08';
-const posts = [...postsA, ...postsB];
+const posts = [...postsA, ...postsB, ...postsC];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const words = (p) => (p.intro + p.sections.map((s) => s.h + s.html).join(' ')).replace(/<[^>]+>/g, ' ').split(/\s+/).length;
 
@@ -62,7 +63,7 @@ const page = ({ title, description, path, body, ld }) => `<!doctype html>
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 <style>${CSS}</style></head><body>
-<nav><div class="wrap"><a class="brand" href="/">Studio Visionary</a><div class="links"><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/guides">Free guides</a><a class="btn" href="/campaign">Start a project</a></div></div></nav>
+<nav><div class="wrap"><a class="brand" href="/">Studio Visionary</a><div class="links"><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/guides" style="color:#86A3D6">Free guides</a><a class="btn" href="/campaign">Start a project</a></div></div></nav>
 ${body}
 <div class="wrap"><div class="svc">${pages.map((g) => `<a href="${g.path}">${esc(g.nav)}</a>`).join('')}</div></div>
 <footer><div class="wrap"><span>&copy; ${DATE.slice(0, 4)} Studio Visionary</span><span><a href="/">Home</a><a href="/blog/">Blog</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div></footer>
@@ -80,7 +81,7 @@ for (const p of posts) {
   const mins = Math.max(3, Math.round(words(p) / 220));
   const related = posts.filter((o) => o.slug !== p.slug).sort((a, b) => (b.tag === p.tag) - (a.tag === p.tag)).slice(0, 3);
   const body = `<header class="hero"><div class="wrap"><a class="pill" href="/blog/" style="text-decoration:none">Blog &nbsp;/&nbsp; ${esc(p.tag)}</a><h1>${esc(p.title)}</h1><p class="lede">${esc(p.description)}</p><p class="meta">By Noah Seni Villeroel, Studio Visionary &nbsp;&middot;&nbsp; ${mins} min read &nbsp;&middot;&nbsp; Last reviewed December 8, 2026</p></div></header>
-<main class="wrap"><article>${quickAnswers[p.slug] ? `<div class="quick"><b>Quick answer</b><p>${esc(quickAnswers[p.slug])}</p></div>` : ''}${p.intro}
+<main class="wrap"><article>${(p.quick || quickAnswers[p.slug]) ? `<div class="quick"><b>Quick answer</b><p>${esc((p.quick || quickAnswers[p.slug]))}</p></div>` : ''}${p.intro}
 ${p.sections.map((s, i) => `<h2>${esc(s.h)}</h2>${s.html}${i === 1 ? `<div class="cta"><h2>${c.h}</h2><p>${c.p}</p><a class="btn white" href="/campaign">${c.b}</a></div>` : ''}`).join('\n')}
 <h2>Common questions</h2>${p.faqs.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
 <div class="cta"><h2>${c.h}</h2><p>${c.p}</p><a class="btn white" href="/campaign">${c.b}</a></div>
@@ -124,12 +125,20 @@ ${g.sections.map((s, i) => `<h2>${esc(s.h)}</h2>${s.html}${i === 1 && g.projects
   writeFileSync(`public${g.path}index.html`, page({ title: `${g.title}${g.title.includes('Studio Visionary') ? '' : ' | Studio Visionary'}`, description: g.description, path: g.path, body, ld }));
 }
 
-// ---- Services hub: one card per service page ----
+// ---- Services hub: the nine services from section 03 of the homepage, read from App.tsx ----
+const appSrc = readFileSync('src/App.tsx', 'utf8');
+const svcBlock = appSrc.slice(appSrc.indexOf('const SERVICES'), appSrc.indexOf('const FAQS'));
+const SVC = [...svcBlock.matchAll(/id: '(\d+)',\s*category: '((?:[^'\\]|\\.)*)',(?:\s*href: '([^']*)',)?(?:\s*tag: '[^']*',)?\s*desc: '((?:[^'\\]|\\.)*)'/g)].map((m) => ({ id: m[1], name: m[2].replace(/\\'/g, "'"), href: m[3], desc: m[4].replace(/\\'/g, "'") }));
+if (SVC.length < 9) throw new Error('build-blog: expected 9 services in App.tsx, found ' + SVC.length);
+// Where "Learn more" goes for services without a page of their own.
+const SVC_FALLBACK = { '05': '/blog/concept-set-vs-builder-set-vs-construction-set/', '07': '/interior-design/staten-island/', '08': '/campaign', '09': '/blog/design-partner-for-contractors-win-more-jobs/' };
 const svcPages = pages.filter((g) => g.path !== '/work/');
-const svcBody = `<header class="hero"><div class="wrap"><span class="pill">Services</span><h1>One studio, from study to build.</h1><p class="lede">Feasibility studies, home additions, interior design, custom cabinetry and 3D rendering for Staten Island, New York City, New Jersey and clients anywhere. Choose a service to see what is included and how it works.</p></div></header>
-<main class="wrap"><div class="grid">${svcPages.map((g) => `<a class="card" href="${g.path}"><span><span class="pill">${esc(g.nav)}</span></span><h2>${esc(g.h1)}</h2><p>${esc(g.description)}</p><span class="more">Learn more &rarr;</span></a>`).join('')}</div><div class="cta" style="margin-top:0"><h2>Not sure which you need?</h2><p>Tell us about the project on a free 30-minute consultation and we will point you to the right starting place.</p><a class="btn white" href="/campaign">Book a free consultation</a></div><p style="margin:28px 0 40px"><a href="/work/">See selected work</a></p></main>`;
+const svcBody = `<header class="hero"><div class="wrap"><span class="pill">Services</span><h1>One studio, from study to build.</h1><p class="lede">Nine services for homeowners, builders, developers and brands in Staten Island, New York City, New Jersey and anywhere remotely. Choose one to see what is included and how it works.</p></div></header>
+<main class="wrap"><div class="grid">${SVC.map((v) => { const href = v.href || SVC_FALLBACK[v.id] || '/campaign'; return `<a class="card" href="${href}"><span><span class="pill">${v.id}</span></span><h2>${esc(v.name)}</h2><p>${esc(v.desc)}</p><span class="more">${href === '/campaign' ? 'Book a consultation' : 'Learn more'} &rarr;</span></a>`; }).join('')}</div>
+<h2 style="font-size:22px;font-weight:500;margin:0 0 6px">By location</h2><div class="svc" style="border-top:0;padding-top:10px">${svcPages.map((g) => `<a href="${g.path}">${esc(g.nav)}</a>`).join('')}<a href="/work/">Selected Work</a></div>
+<div class="cta"><h2>Not sure which you need?</h2><p>Tell us about the project on a free 30-minute consultation and we will point you to the right starting place.</p><a class="btn white" href="/campaign">Book a free consultation</a></div><div style="height:40px"></div></main>`;
 mkdirSync('public/services', { recursive: true });
-writeFileSync('public/services/index.html', page({ title: 'Services: Feasibility Studies, Additions, Interior Design, Cabinetry & 3D Rendering | Studio Visionary', description: 'Studio Visionary services: Feasibility Study, home addition design, interior design, custom cabinetry (design, supply, install) and 3D rendering. Staten Island, NYC, New Jersey and remote.', path: '/services/', body: svcBody, ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Studio Visionary services', itemListElement: svcPages.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.nav, url: SITE + g.path })) }] }));
+writeFileSync('public/services/index.html', page({ title: 'Services: Feasibility Studies, Additions, Interior Design, Cabinetry & 3D Rendering | Studio Visionary', description: 'Studio Visionary services: Feasibility Study, home addition design, interior design, custom cabinetry (design, supply, install) and 3D rendering. Staten Island, NYC, New Jersey and remote.', path: '/services/', body: svcBody, ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Studio Visionary services', itemListElement: SVC.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.name, description: v.desc })) }] }));
 
 // ---- Machine-readable facts for AI assistants ----
 const FACTS = {

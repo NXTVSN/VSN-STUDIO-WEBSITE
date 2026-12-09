@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { pages } from '../content/pages.mjs';
 import { postsA } from '../content/blog/posts-a.mjs';
 import { postsB } from '../content/blog/posts-b.mjs';
+import { postsC } from '../content/blog/posts-c.mjs';
 
 const SITE = 'https://vsndesignstudio.com';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -21,7 +22,7 @@ if (!base.includes('<div id="root"></div>')) throw new Error('postbuild: #root n
 const wrap = (inner) => `<div id="root"><div class="pre" style="background:#0a0a0a;color:#fff;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;max-width:900px;margin:0 auto;padding:96px 24px;line-height:1.6">${inner}</div></div>`;
 const links = (list) => `<ul>${list.map(([h, t]) => `<li><a style="color:#86A3D6" href="${h}">${esc(t)}</a></li>`).join('')}</ul>`;
 const serviceLinks = pages.map((g) => [g.path, g.nav]);
-const posts = [...postsA, ...postsB].map((p) => [`/blog/${p.slug}/`, p.title]);
+const posts = [...postsA, ...postsB, ...postsC].map((p) => [`/blog/${p.slug}/`, p.title]);
 
 const home = wrap(`<h1>Studio Visionary: home addition, interior design and custom cabinetry studio for Staten Island, New York City and New Jersey</h1>
 <p>Studio Visionary is a design studio led by Noah Seni Villeroel. We design home additions, renovations, interiors and commercial spaces, and take projects from a first Feasibility Study through design and into construction with trusted contractor partners. We work remotely with clients anywhere.</p>
