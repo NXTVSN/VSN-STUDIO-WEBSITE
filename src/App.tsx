@@ -79,25 +79,29 @@ const GALLERY_SECTIONS = [
   { id: "10", image: "/archive/archive-10.jpeg", span: "col-span-1 md:col-span-1 row-span-1 md:row-span-1" }
 ];
 
-const SERVICES: { id: string; category: string; desc: string; tag?: string }[] = [
+const SERVICES: { id: string; category: string; desc: string; tag?: string; href?: string }[] = [
   {
     id: '01',
     category: 'Feasibility Study',
+    href: '/feasibility-study/',
     desc: 'The first step for an addition or major renovation: a zoning and site review, two to three layouts in 3D, and a planning-level cost range for each. One fixed fee, with part of it credited toward your design package when you move forward.'
   },
   {
     id: '02',
     category: 'Concept Design Sets',
+    href: '/home-additions/staten-island/',
     desc: 'Floor plans, elevations, 3D views, and material direction for additions, renovations, and new homes. A clear design to price with a builder and carry into permit drawings.'
   },
   {
     id: '03',
     category: 'Interior Design',
+    href: '/interior-design/staten-island/',
     desc: 'Moodboards, renderings, material selections, cabinetry and detail drawings, and a furniture schedule for a complete, buildable interior.'
   },
   {
     id: '04',
     category: 'Custom Cabinetry',
+    href: '/custom-cabinetry/staten-island/',
     desc: 'Kitchens, pantries, built-ins, closets, and millwork made for your space. Designed as part of the room, supplied through our manufacturing partner, and installed: design, supply, and install from one team.'
   },
   {
@@ -108,6 +112,7 @@ const SERVICES: { id: string; category: string; desc: string; tag?: string }[] =
   {
     id: '06',
     category: 'Architectural Visualization & 3D Rendering',
+    href: '/3d-rendering/',
     desc: 'Photorealistic renderings and 3D models that let you experience the space before construction begins.'
   },
   {
@@ -760,6 +765,9 @@ export default function App() {
                         className="pl-12 md:pl-[4.25rem] pr-6 md:pr-12 pb-5 overflow-hidden text-xs md:text-sm text-black/60 font-medium tracking-wide leading-relaxed"
                       >
                         {service.desc}
+                        {service.href && (
+                          <a href={service.href} className="mt-3 block text-[10px] font-bold uppercase tracking-widest text-[#1a3a6e] hover:text-black transition-colors">Learn more →</a>
+                        )}
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -1009,8 +1017,18 @@ export default function App() {
             </div>
           </motion.section>
 
+          {/* Service pages */}
+          <nav aria-label="Services" className="col-span-2 md:col-span-12 mt-12 pt-8 border-t border-white/10 flex flex-wrap gap-x-6 gap-y-3 text-[10px] font-medium text-white/40 tracking-widest uppercase">
+            <a href="/feasibility-study/" className="hover:text-white transition-colors">Feasibility Study</a>
+            <a href="/home-additions/staten-island/" className="hover:text-white transition-colors">Home Additions, Staten Island</a>
+            <a href="/home-additions/new-jersey/" className="hover:text-white transition-colors">Home Additions, New Jersey</a>
+            <a href="/interior-design/staten-island/" className="hover:text-white transition-colors">Interior Design</a>
+            <a href="/custom-cabinetry/staten-island/" className="hover:text-white transition-colors">Custom Cabinetry</a>
+            <a href="/3d-rendering/" className="hover:text-white transition-colors">3D Rendering</a>
+          </nav>
+
           {/* Footer */}
-          <footer className="col-span-2 md:col-span-12 mt-12 mb-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-white/40 tracking-widest uppercase">
+          <footer className="col-span-2 md:col-span-12 mt-8 mb-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-white/40 tracking-widest uppercase">
             <p>&copy; {new Date().getFullYear()} Studio Visionary. All rights reserved.</p>
             <div className="flex gap-6">
               <a href="/blog/" className="hover:text-white transition-colors">Blog</a>

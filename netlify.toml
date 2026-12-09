@@ -29,8 +29,14 @@
   to = "/.netlify/functions/studio-api/:splat"
   status = 200
 
-# SPA fallback so client-side routes like /campaign resolve
+# App routes are real files now (campaign.html, contact.html, ...), written by scripts/postbuild.mjs.
+# No catch-all: unknown URLs fall through to 404.html with a real 404 status.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
+  from = "/thank-you/*"
+  to = "/thank-you.html"
+  status = 200
+
+[[redirects]]
+  from = "/campaign/*"
+  to = "/campaign.html"
   status = 200

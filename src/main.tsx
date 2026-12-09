@@ -8,7 +8,8 @@ import TermsOfService from './TermsOfService.tsx';
 import Contact from './Contact.tsx';
 import './index.css';
 
-const path = window.location.pathname;
+// Tolerate a trailing slash (/campaign/ behaves like /campaign).
+const path = window.location.pathname.replace(/\/+$/, '') || '/';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

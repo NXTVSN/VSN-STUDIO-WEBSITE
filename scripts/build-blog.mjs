@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { postsA } from '../content/blog/posts-a.mjs';
 import { postsB } from '../content/blog/posts-b.mjs';
+import { pages, quickAnswers } from '../content/pages.mjs';
 
 const SITE = 'https://vsndesignstudio.com';
 const DATE = '2026-12-08';
@@ -13,6 +14,7 @@ const words = (p) => (p.intro + p.sections.map((s) => s.h + s.html).join(' ')).r
 const CTA = {
   study: { h: 'Find out what your property can become', p: 'The Feasibility Study is a fixed-fee first step: a zoning and site review, two to three layouts in 3D, and a planning-level cost range for each. Part of the fee is credited toward your design package if you move forward.', b: 'Book a free consultation' },
   cabinetry: { h: 'Custom cabinetry, designed, supplied and installed', p: 'Kitchens, pantries, built-ins, closets and millwork, drawn as part of the room and delivered by one team. Start with a free 30-minute consultation.', b: 'Start your cabinetry project' },
+  interiors: { h: 'See your space before you build it', p: 'Interior design with photorealistic renderings, material selections, cabinetry drawings and a furniture schedule. Start with a free 30-minute consultation.', b: 'Book a free consultation' },
   pro: { h: 'Send us a project you are working on', p: 'Concepts, drawing sets, renderings, interiors and custom cabinetry for builders, developers and investors. Tell us about the property and we will come back with a plan.', b: 'Start a conversation' },
 };
 
@@ -44,6 +46,9 @@ details{border-bottom:1px solid rgba(255,255,255,.1)}summary{cursor:pointer;padd
 .src{font-size:13px;color:rgba(255,255,255,.5)}.src li{font-size:13px}.note{font-size:12px;font-weight:300;color:rgba(255,255,255,.4);border-top:1px solid rgba(255,255,255,.1);padding-top:18px;margin-top:40px}
 .rel{padding:20px 0 60px}.rel h2{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.5);margin:0 0 6px}
 footer{border-top:1px solid rgba(255,255,255,.1);padding:28px 0 48px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4)}footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}footer a{text-decoration:none;margin-left:18px}footer a:hover{color:#fff}
+.quick{border-left:2px solid #86A3D6;padding:4px 0 4px 20px;margin:0 0 34px}.quick b{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#86A3D6;margin-bottom:8px}.quick p{margin:0;color:#fff;font-weight:400}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:8px 0 24px}.proj figure{margin:0;background:#121212;border:1px solid rgba(255,255,255,.08);border-radius:22px;overflow:hidden}.proj img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.proj figcaption{padding:16px 18px 18px}.proj b{display:block;font-size:16px;font-weight:500}.proj span{display:block;font-size:12px;font-weight:300;color:rgba(255,255,255,.55);margin-top:3px}
+.svc{display:flex;flex-wrap:wrap;gap:8px 22px;padding:22px 0;border-top:1px solid rgba(255,255,255,.1);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.svc a{text-decoration:none;color:rgba(255,255,255,.6)}.svc a:hover{color:#fff}
 @media(max-width:720px){.links a:not(.btn){display:none}.guides{grid-template-columns:1fr}header.hero{padding-top:48px}.cta{padding:26px}}`;
 
 const NOTE = 'Studio Visionary is a design studio. This article is general information, not legal, zoning, engineering or investment advice. Permit, licensing and code requirements vary by municipality and change over time; confirm them with your local building department and the licensed professionals your project requires.';
@@ -57,6 +62,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
 <style>${CSS}</style></head><body>
 <nav><div class="wrap"><a class="brand" href="/">Studio Visionary</a><div class="links"><a href="/#services">Services</a><a href="/blog/">Blog</a><a href="/#guide">Free guides</a><a class="btn" href="/campaign">Start a project</a></div></div></nav>
 ${body}
+<div class="wrap"><div class="svc">${pages.map((g) => `<a href="${g.path}">${esc(g.nav)}</a>`).join('')}</div></div>
 <footer><div class="wrap"><span>&copy; ${DATE.slice(0, 4)} Studio Visionary</span><span><a href="/">Home</a><a href="/blog/">Blog</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div></footer>
 </body></html>`;
 
@@ -71,8 +77,8 @@ for (const p of posts) {
   const c = CTA[p.cta];
   const mins = Math.max(3, Math.round(words(p) / 220));
   const related = posts.filter((o) => o.slug !== p.slug).sort((a, b) => (b.tag === p.tag) - (a.tag === p.tag)).slice(0, 3);
-  const body = `<header class="hero"><div class="wrap"><a class="pill" href="/blog/" style="text-decoration:none">Blog &nbsp;/&nbsp; ${esc(p.tag)}</a><h1>${esc(p.title)}</h1><p class="lede">${esc(p.description)}</p><p class="meta">By Noah Seni Villeroel, Studio Visionary &nbsp;&middot;&nbsp; ${mins} min read</p></div></header>
-<main class="wrap"><article>${p.intro}
+  const body = `<header class="hero"><div class="wrap"><a class="pill" href="/blog/" style="text-decoration:none">Blog &nbsp;/&nbsp; ${esc(p.tag)}</a><h1>${esc(p.title)}</h1><p class="lede">${esc(p.description)}</p><p class="meta">By Noah Seni Villeroel, Studio Visionary &nbsp;&middot;&nbsp; ${mins} min read &nbsp;&middot;&nbsp; Last reviewed December 8, 2026</p></div></header>
+<main class="wrap"><article>${quickAnswers[p.slug] ? `<div class="quick"><b>Quick answer</b><p>${esc(quickAnswers[p.slug])}</p></div>` : ''}${p.intro}
 ${p.sections.map((s, i) => `<h2>${esc(s.h)}</h2>${s.html}${i === 1 ? `<div class="cta"><h2>${c.h}</h2><p>${c.p}</p><a class="btn white" href="/campaign">${c.b}</a></div>` : ''}`).join('\n')}
 <h2>Common questions</h2>${p.faqs.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
 <div class="cta"><h2>${c.h}</h2><p>${c.p}</p><a class="btn white" href="/campaign">${c.b}</a></div>
@@ -93,8 +99,50 @@ const indexBody = `<header class="hero"><div class="wrap"><span class="pill">The
 <main class="wrap"><div class="grid">${posts.map(card).join('')}</div><div class="cta" style="margin-top:0"><h2>${CTA.study.h}</h2><p>${CTA.study.p}</p><a class="btn white" href="/campaign">${CTA.study.b}</a></div><div style="height:40px"></div></main>`;
 writeFileSync('public/blog/index.html', page({ title: 'Blog: Home Design, Renovation and Building Guides | Studio Visionary', description: 'Plain-English guides on home additions, renovations, interior design, custom cabinetry, permits and zoning in New York City, Staten Island and New Jersey.', path: '/blog/', body: indexBody, ld: [{ '@context': 'https://schema.org', '@type': 'Blog', name: 'Studio Visionary Blog', url: SITE + '/blog/', blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}/` })) }] }));
 
-const urls = ['/', '/blog/', ...posts.map((p) => `/blog/${p.slug}/`), '/campaign', '/contact'];
+// ---- Service and location pages ----
+const ORG = { '@type': 'ProfessionalService', '@id': SITE + '/#studio', name: 'Studio Visionary', url: SITE + '/' };
+const label = (href) => (pages.find((g) => g.path === href)?.nav) || (posts.find((o) => `/blog/${o.slug}/` === href)?.title) || href;
+for (const top of new Set(pages.map((g) => g.path.split('/')[1]))) rmSync(`public/${top}`, { recursive: true, force: true });
+for (const g of pages) {
+  const c = CTA[g.cta];
+  const body = `<header class="hero"><div class="wrap"><span class="pill">${esc(g.nav)}</span><h1>${esc(g.h1)}</h1><p class="lede">${esc(g.description)}</p><p style="margin-top:28px"><a class="btn" href="/campaign">${c.b}</a></p></div></header>
+<main class="wrap"><article><div class="quick"><b>In short</b><p>${esc(g.quick)}</p></div>
+${g.sections.map((s, i) => `<h2>${esc(s.h)}</h2>${s.html}${i === 1 && g.projects ? `<h2>Recent work</h2><div class="proj">${g.projects.map((j) => `<figure><img src="${j.img}" alt="${esc(j.title)}, ${esc(j.place)}" loading="lazy"><figcaption><b>${esc(j.title)}</b><span>${esc(j.place)}</span><span>${esc(j.meta)}</span></figcaption></figure>`).join('')}</div>` : ''}`).join('\n')}
+<div class="cta"><h2>${c.h}</h2><p>${c.p}</p><a class="btn white" href="/campaign">${c.b}</a></div>
+<h2>Common questions</h2>${g.faqs.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+<h2>Related</h2><ul>${g.related.map((h) => `<li><a href="${h}">${esc(label(h))}</a></li>`).join('')}</ul>
+<h2>Free guides from the studio</h2>${guides}
+<p class="note">${NOTE.replace('This article is', 'This page is')}</p></article></main>`;
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'Service', name: g.h1, description: g.description, url: SITE + g.path, provider: ORG, areaServed: ['Staten Island', 'New York City', 'New Jersey'] },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: g.nav, item: SITE + g.path }] },
+  ];
+  mkdirSync(`public${g.path}`, { recursive: true });
+  writeFileSync(`public${g.path}index.html`, page({ title: `${g.title}${g.title.includes('Studio Visionary') ? '' : ' | Studio Visionary'}`, description: g.description, path: g.path, body, ld }));
+}
+
+// ---- Machine-readable facts for AI assistants ----
+const FACTS = {
+  name: 'Studio Visionary',
+  type: 'Design studio (not an architecture or engineering firm)',
+  founder: 'Noah Seni Villeroel',
+  url: SITE + '/',
+  summary: 'Design studio for home additions and renovations, interior design, custom cabinetry (design, supply and install), concept and construction drawing sets, and 3D rendering.',
+  service_area: ['Staten Island', 'New York City', 'New Jersey', 'Remote, anywhere'],
+  how_to_start: { step: 'Book a free 30-minute design consultation', url: SITE + '/campaign' },
+  lead_offer: { name: 'Feasibility Study', includes: ['Zoning and site review', 'Two to three layouts in 3D', 'Planning-level cost range for each layout', 'Review call'], fee: 'One fixed fee, confirmed on consultation; part is credited toward a design package' },
+  services: pages.map((g) => ({ name: g.nav, url: SITE + g.path })),
+  free_guides: [{ name: 'Design That Pays: The 2027 Home Value Guide', url: SITE + '/#guide' }, { name: '2027 Design Trends', url: SITE + '/#guide' }],
+  blog: SITE + '/blog/',
+  last_updated: DATE,
+};
+writeFileSync('public/facts.json', JSON.stringify(FACTS, null, 2));
+mkdirSync('public/data', { recursive: true });
+writeFileSync('public/data/services.json', JSON.stringify({ studio: 'Studio Visionary', updated: DATE, services: pages.map((g) => ({ name: g.nav, url: SITE + g.path, summary: g.quick, includes: g.sections[0].html.replace(/<[^>]+>/g, '|').split('|').map((x) => x.trim()).filter((x) => x.length > 3), faqs: g.faqs })) }, null, 2));
+
+const urls = ['/', '/blog/', ...posts.map((p) => `/blog/${p.slug}/`), ...pages.map((g) => g.path), '/campaign', '/contact'];
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /studio\nDisallow: /p/\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
-writeFileSync('public/llms.txt', `# Studio Visionary\n\n> Studio Visionary is a design studio led by Noah Seni Villeroel. It works with homeowners, builders and investors on home additions, renovations, interiors and commercial spaces, remotely anywhere, with a focus on Staten Island, New York City and New Jersey. It is a design studio, not an architecture or engineering firm.\n\n## Services\n- Feasibility Study: zoning and site review, two to three layouts in 3D, planning-level cost range for each. Fixed fee, partly credited toward a design package.\n- Concept Design Sets, Interior Design, Construction Drawing Sets (builder set or full construction set)\n- Custom Cabinetry: design, supply and install\n- Architectural Visualization and 3D Rendering\n- Commercial and Brand Spaces, Design Consultation, Builder and Contractor Design Support\n- Design through construction alongside contractor partners\n\n## Start here\n- [Free consultation](${SITE}/campaign)\n- [Blog](${SITE}/blog/)\n\n## Articles\n${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}/): ${p.description}`).join('\n')}\n`);
-console.log(`blog: ${posts.length} posts`);
+writeFileSync('public/llms.txt', `# Studio Visionary\n\n> Studio Visionary is a design studio led by Noah Seni Villeroel. It works with homeowners, builders and investors on home additions, renovations, interiors and commercial spaces, remotely anywhere, with a focus on Staten Island, New York City and New Jersey. It is a design studio, not an architecture or engineering firm.\n\n## Services\n- Feasibility Study: zoning and site review, two to three layouts in 3D, planning-level cost range for each. Fixed fee, partly credited toward a design package.\n- Concept Design Sets, Interior Design, Construction Drawing Sets (builder set or full construction set)\n- Custom Cabinetry: design, supply and install\n- Architectural Visualization and 3D Rendering\n- Commercial and Brand Spaces, Design Consultation, Builder and Contractor Design Support\n- Design through construction alongside contractor partners\n\n## Start here\n- [Free consultation](${SITE}/campaign)\n- [Facts (JSON)](${SITE}/facts.json)\n- [Services (JSON)](${SITE}/data/services.json)\n- [Blog](${SITE}/blog/)\n\n## Service pages\n${pages.map((g) => `- [${g.nav}](${SITE}${g.path}): ${g.description}`).join('\n')}\n\n## Articles\n${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}/): ${p.description}`).join('\n')}\n`);
+console.log(`blog: ${posts.length} posts, ${pages.length} service pages`);
