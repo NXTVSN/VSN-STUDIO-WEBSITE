@@ -373,6 +373,7 @@ export default function App() {
             <button onClick={() => scrollTo('home')} className="hover:text-white/60 transition-colors hidden md:block">HOME</button>
             <button onClick={() => scrollTo('projects')} className="hover:text-white/60 transition-colors hidden md:block">PROJECTS</button>
             <a href="/services/" className="hover:text-white/60 transition-colors hidden md:block">SERVICES</a>
+            <a href="/portfolio/" className="hover:text-white/60 transition-colors hidden md:block">PORTFOLIO</a>
             <a href="/blog/" className="hover:text-white/60 transition-colors hidden md:block">BLOG</a>
             <button onClick={() => scrollTo('guide')} className="text-[#86A3D6] hover:text-[#a9c0e8] transition-colors hidden md:block whitespace-nowrap">GUIDES</button>
             <button onClick={() => scrollTo('about')} className="hover:text-white/60 transition-colors hidden md:block">ABOUT</button>
@@ -419,6 +420,7 @@ export default function App() {
                 PROJECTS
               </button>
               <a href="/services/" className="text-left text-white/70 hover:text-white transition-colors">SERVICES</a>
+              <a href="/portfolio/" className="text-left text-white/70 hover:text-white transition-colors">PORTFOLIO</a>
               <a href="/blog/" className="text-left text-white/70 hover:text-white transition-colors">BLOG</a>
               <button onClick={() => { scrollTo('guide'); setIsMobileMenuOpen(false); }} className="text-left text-[#86A3D6] transition-colors">FREE GUIDES</button>
               <button 
@@ -1041,6 +1043,7 @@ export default function App() {
             <a href="/home-additions/new-jersey/" className="hover:text-white transition-colors">Home Additions, New Jersey</a>
             <a href="/interior-design/" className="hover:text-white transition-colors">Interior Design</a>
             <a href="/work/" className="hover:text-white transition-colors">Selected Work</a>
+            <a href="/portfolio/" className="hover:text-white transition-colors">Portfolio</a>
             <a href="/custom-cabinetry/staten-island/" className="hover:text-white transition-colors">Custom Cabinetry</a>
             <a href="/3d-rendering/" className="hover:text-white transition-colors">3D Rendering</a>
           </nav>
