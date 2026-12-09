@@ -62,7 +62,7 @@ const page = ({ title, description, path, body, ld }) => `<!doctype html>
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 <style>${CSS}</style></head><body>
-<nav><div class="wrap"><a class="brand" href="/">Studio Visionary</a><div class="links"><a href="/#services">Services</a><a href="/blog/">Blog</a><a href="/#guide">Free guides</a><a class="btn" href="/campaign">Start a project</a></div></div></nav>
+<nav><div class="wrap"><a class="brand" href="/">Studio Visionary</a><div class="links"><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/#guide">Free guides</a><a class="btn" href="/campaign">Start a project</a></div></div></nav>
 ${body}
 <div class="wrap"><div class="svc">${pages.map((g) => `<a href="${g.path}">${esc(g.nav)}</a>`).join('')}</div></div>
 <footer><div class="wrap"><span>&copy; ${DATE.slice(0, 4)} Studio Visionary</span><span><a href="/">Home</a><a href="/blog/">Blog</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></span></div></footer>
@@ -124,6 +124,13 @@ ${g.sections.map((s, i) => `<h2>${esc(s.h)}</h2>${s.html}${i === 1 && g.projects
   writeFileSync(`public${g.path}index.html`, page({ title: `${g.title}${g.title.includes('Studio Visionary') ? '' : ' | Studio Visionary'}`, description: g.description, path: g.path, body, ld }));
 }
 
+// ---- Services hub: one card per service page ----
+const svcPages = pages.filter((g) => g.path !== '/work/');
+const svcBody = `<header class="hero"><div class="wrap"><span class="pill">Services</span><h1>One studio, from study to build.</h1><p class="lede">Feasibility studies, home additions, interior design, custom cabinetry and 3D rendering for Staten Island, New York City, New Jersey and clients anywhere. Choose a service to see what is included and how it works.</p></div></header>
+<main class="wrap"><div class="grid">${svcPages.map((g) => `<a class="card" href="${g.path}"><span><span class="pill">${esc(g.nav)}</span></span><h2>${esc(g.h1)}</h2><p>${esc(g.description)}</p><span class="more">Learn more &rarr;</span></a>`).join('')}</div><div class="cta" style="margin-top:0"><h2>Not sure which you need?</h2><p>Tell us about the project on a free 30-minute consultation and we will point you to the right starting place.</p><a class="btn white" href="/campaign">Book a free consultation</a></div><p style="margin:28px 0 40px"><a href="/work/">See selected work</a></p></main>`;
+mkdirSync('public/services', { recursive: true });
+writeFileSync('public/services/index.html', page({ title: 'Services: Feasibility Studies, Additions, Interior Design, Cabinetry & 3D Rendering | Studio Visionary', description: 'Studio Visionary services: Feasibility Study, home addition design, interior design, custom cabinetry (design, supply, install) and 3D rendering. Staten Island, NYC, New Jersey and remote.', path: '/services/', body: svcBody, ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Studio Visionary services', itemListElement: svcPages.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.nav, url: SITE + g.path })) }] }));
+
 // ---- Machine-readable facts for AI assistants ----
 const FACTS = {
   name: 'Studio Visionary',
@@ -143,7 +150,7 @@ writeFileSync('public/facts.json', JSON.stringify(FACTS, null, 2));
 mkdirSync('public/data', { recursive: true });
 writeFileSync('public/data/services.json', JSON.stringify({ studio: 'Studio Visionary', updated: DATE, services: pages.map((g) => ({ name: g.nav, url: SITE + g.path, summary: g.quick, includes: g.sections[0].html.replace(/<[^>]+>/g, '|').split('|').map((x) => x.trim()).filter((x) => x.length > 3), faqs: g.faqs })) }, null, 2));
 
-const urls = ['/', '/blog/', ...posts.map((p) => `/blog/${p.slug}/`), ...pages.map((g) => g.path), '/campaign', '/contact'];
+const urls = ['/', '/blog/', ...posts.map((p) => `/blog/${p.slug}/`), '/services/', ...pages.map((g) => g.path), '/campaign', '/contact'];
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /studio\nDisallow: /p/\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync('public/llms.txt', `# Studio Visionary\n\n> Studio Visionary is a design studio led by Noah Seni Villeroel. It works with homeowners, builders and investors on home additions, renovations, interiors and commercial spaces, remotely anywhere, with a focus on Staten Island, New York City and New Jersey. It is a design studio, not an architecture or engineering firm.\n\n## Services\n- Feasibility Study: zoning and site review, two to three layouts in 3D, planning-level cost range for each. Fixed fee, partly credited toward a design package.\n- Concept Design Sets, Interior Design, Construction Drawing Sets (builder set or full construction set)\n- Custom Cabinetry: design, supply and install\n- Architectural Visualization and 3D Rendering\n- Commercial and Brand Spaces, Design Consultation, Builder and Contractor Design Support\n- Design through construction alongside contractor partners\n\n## Start here\n- [Free consultation](${SITE}/campaign)\n- [Facts (JSON)](${SITE}/facts.json)\n- [Services (JSON)](${SITE}/data/services.json)\n- [Blog](${SITE}/blog/)\n\n## Service pages\n${pages.map((g) => `- [${g.nav}](${SITE}${g.path}): ${g.description}`).join('\n')}\n\n## Articles\n${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}/): ${p.description}`).join('\n')}\n`);

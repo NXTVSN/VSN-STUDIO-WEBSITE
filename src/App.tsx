@@ -352,7 +352,7 @@ export default function App() {
           <div className="flex items-center gap-8 text-[10px] font-bold tracking-widest uppercase">
             <button onClick={() => scrollTo('home')} className="hover:text-white/60 transition-colors hidden md:block">HOME</button>
             <button onClick={() => scrollTo('projects')} className="hover:text-white/60 transition-colors hidden md:block">PROJECTS</button>
-            <button onClick={() => scrollTo('services')} className="hover:text-white/60 transition-colors hidden md:block">SERVICES</button>
+            <a href="/services/" className="hover:text-white/60 transition-colors hidden md:block">SERVICES</a>
             <a href="/blog/" className="hover:text-white/60 transition-colors hidden md:block">BLOG</a>
             <button onClick={() => scrollTo('about')} className="hover:text-white/60 transition-colors hidden md:block">ABOUT</button>
             <button onClick={() => scrollTo('gallery')} className="hover:text-white/60 transition-colors hidden md:block">OUR WORK</button>
@@ -397,12 +397,7 @@ export default function App() {
               >
                 PROJECTS
               </button>
-              <button 
-                onClick={() => { scrollTo('services'); setIsMobileMenuOpen(false); }} 
-                className="text-left text-white/70 hover:text-white transition-colors"
-              >
-                SERVICES
-              </button>
+              <a href="/services/" className="text-left text-white/70 hover:text-white transition-colors">SERVICES</a>
               <a href="/blog/" className="text-left text-white/70 hover:text-white transition-colors">BLOG</a>
               <button 
                 onClick={() => { scrollTo('about'); setIsMobileMenuOpen(false); }} 
