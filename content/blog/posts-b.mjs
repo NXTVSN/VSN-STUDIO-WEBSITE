@@ -142,4 +142,32 @@ export const postsB = [
       { label: '2025 Cost vs. Value Report', url: 'https://www.costvsvalue.com/' },
     ],
   },
+  {
+    slug: 'home-addition-cost-staten-island-new-jersey',
+    title: 'How Much Does a Home Addition Cost in Staten Island and New Jersey?',
+    description: 'Planning ranges for 2027: cost per square foot for rear additions, second stories, garage conversions and interiors in Staten Island and New Jersey, with worked examples and what moves the number.',
+    tag: 'Costs',
+    cta: 'study',
+    intro: `<p>The honest answer is a range, and the range is wide until someone looks at your house. The figures below are planning ranges, drawn from published cost guides and from the planning-level estimates we prepare in feasibility studies. They are for setting a budget and comparing options. They are not contractor bids.</p>`,
+    sections: [
+      { h: 'The short version', html: `<ul><li><strong>Staten Island and New York City:</strong> plan on roughly $300 to $500 per square foot for a finished, permitted addition, and more for a second story or a difficult lot. Published New York City guides run from $200 to over $600.</li><li><strong>New Jersey:</strong> plan on roughly $250 to $400 per square foot for a finished ground-floor addition. Published New Jersey guides run from $200 to $400.</li><li><strong>Second stories</strong> cost more per square foot than building out, because the existing house has to carry the new floor.</li></ul>` },
+      { h: 'Worked examples', html: `<p>These are arithmetic on the ranges above, to show the order of magnitude.</p>
+<ul><li><strong>Rear family-room addition, 400 sq ft, New Jersey:</strong> 400 × $250 to $400 = about $100,000 to $160,000.</li><li><strong>Rear kitchen extension, 300 sq ft, Staten Island:</strong> 300 × $300 to $500 = about $90,000 to $150,000, before the new kitchen itself.</li><li><strong>Primary suite with bath, 500 sq ft, New Jersey:</strong> 500 × $275 to $400 = about $140,000 to $200,000. Bathrooms push a project toward the top of the range.</li><li><strong>Second-story addition, 900 sq ft, Staten Island:</strong> often $300,000 and up. National guides put most second stories between $100,000 and $250,000, and New York area projects sit above that.</li><li><strong>One-story rear wing with a bedroom suite, New Jersey shore county:</strong> in a recent study of ours, the layouts ranged from the mid $200,000s to the low $300,000s.</li></ul>` },
+      { h: 'What moves the number', html: `<ul><li><strong>Up or out.</strong> Building up means reinforcing what is below and living through more disruption.</li><li><strong>Kitchens and bathrooms.</strong> Plumbing, tile, cabinetry and fixtures cost far more per square foot than a bedroom.</li><li><strong>Foundation and site.</strong> Slopes, high water tables, flood zones and tight access all add cost.</li><li><strong>The existing house.</strong> Old wiring, undersized structure and surprises behind walls.</li><li><strong>Finish level.</strong> Custom cabinetry, stone and windows can double the interior budget.</li><li><strong>Approvals.</strong> A design that needs a variance adds months and professional fees.</li></ul>` },
+      { h: 'Costs people forget', html: `<ul><li>Design and drawings</li><li>Engineering, permit filing and permit fees</li><li>A property survey if you do not have a current one</li><li>Utility upgrades: electrical service, heating and cooling capacity</li><li>Landscaping, driveway and patio repairs after construction</li><li>A contingency of 10 to 15 percent for what the walls are hiding</li></ul>` },
+      { h: 'Interior projects cost less and move faster', html: `<p>If the house already has the space and the problem is how it looks and works, an interior project avoids most of the above. Cosmetic work such as paint, flooring, lighting fixtures, furniture and cabinetry generally needs no permit and no filed drawings. <a href="/interior-design/">Interior design with 3D renderings</a> lets you see and price the result before anything is ordered.</p>` },
+      { h: 'How to get a real number for your house', html: `<p>A per-square-foot range cannot see your lot, your zoning or your foundation. A <a href="/feasibility-study/">Feasibility Study</a> can: it checks what your property allows, shows two to three layouts in 3D and gives a planning-level cost range for each, so contractors then bid on a design you have already chosen.</p>` },
+    ],
+    faqs: [
+      { q: 'How much does a home addition cost per square foot in Staten Island?', a: 'A reasonable planning range is $300 to $500 per square foot for a finished, permitted addition, with second stories and difficult lots higher. Published New York City guides run from $200 to over $600 per square foot.' },
+      { q: 'How much does a home addition cost per square foot in New Jersey?', a: 'A reasonable planning range is $250 to $400 per square foot for a finished ground-floor addition. Kitchens, bathrooms and second stories sit at the top of the range or above it.' },
+      { q: 'Is it cheaper to build up or build out?', a: 'Building out is usually cheaper per square foot. Building up avoids using yard space but requires structural work on the existing house.' },
+      { q: 'Are these prices quotes?', a: 'No. They are planning ranges for budgeting. A real price comes from contractors bidding on a defined design.' },
+    ],
+    sources: [
+      { label: 'Block Renovation: The 2026 Home Addition Costs Guide', url: 'https://www.blockrenovation.com/guides/understanding-the-costs-of-a-home-addition' },
+      { label: 'Angi: Cost to add a second story (2026 data)', url: 'https://www.angi.com/articles/cost-add-second-story.htm' },
+      { label: 'HomeAdvisor: Cost to add a second story', url: 'https://www.homeadvisor.com/cost/additions-and-remodels/add-new-story' },
+    ],
+  },
 ];

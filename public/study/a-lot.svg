@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" width="300" height="500" font-family="Helvetica Neue, Helvetica, Arial" font-size="8">
+  
+  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1f3a5f" stroke-width="1" opacity=".35"/></pattern></defs>
+  <rect x="30" y="18" width="240" height="22" fill="#e5e7eb"/><text x="150" y="32" text-anchor="middle" font-size="7" fill="#374151">STREET</text>
+  <rect x="56" y="48" width="188.5" height="393" fill="#f7faf7" stroke="#111" stroke-width="1.2"/>
+  
+  <rect x="85" y="106" width="130.5" height="277" fill="url(#hatch)" stroke="#1f3a5f" stroke-width="1" stroke-dasharray="4 3"/>
+  
+  <rect x="186" y="48" width="56" height="300" fill="#d9dbe0" stroke="#9ca3af" stroke-width=".6"/>
+  <text x="214" y="90" text-anchor="middle" font-size="6" fill="#374151">PAVER</text><text x="214" y="98" text-anchor="middle" font-size="6" fill="#374151">DRIVE</text>
+  
+  <rect x="69.6" y="193" width="114.3" height="72.2" fill="#1f3a5f" stroke="#111" stroke-width="1"/>
+  <text x="127" y="226" text-anchor="middle" font-size="8" fill="#fff" font-weight="700">HOUSE</text>
+  <text x="127" y="237" text-anchor="middle" font-size="6.2" fill="#dbe4f0">39.4 x 24.9 ft</text>
+  
+  <rect x="121" y="48" width="12" height="145" fill="#d9dbe0" stroke="#9ca3af" stroke-width=".5"/>
+  
+  <rect x="100" y="265.2" width="50" height="22" fill="#c9b79c" stroke="#111" stroke-width=".6"/>
+  <text x="125" y="279" text-anchor="middle" font-size="5.8" fill="#111">deck + patio</text>
+  
+  <rect x="158" y="283" width="58" height="70" fill="#9fb3c8" stroke="#111" stroke-width="1"/>
+  <text x="187" y="314" text-anchor="middle" font-size="7" fill="#111">GARAGE</text><text x="187" y="323" text-anchor="middle" font-size="6" fill="#333">~460 sf · 9.8 ft off line</text>
+  
+  <rect x="56" y="372" width="22" height="24" fill="#c7cbd1" stroke="#111" stroke-width=".6"/><text x="67" y="386" text-anchor="middle" font-size="5" fill="#111">shed</text>
+  
+  <rect x="85" y="266" width="99" height="100" fill="none" stroke="#15803d" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="134" y="300" text-anchor="middle" font-size="6.8" fill="#15803d" font-weight="700">REAR ADDITION ZONE</text>
+  <text x="134" y="309" text-anchor="middle" font-size="5.8" fill="#15803d">~34 ft wide x ~38 ft deep by right</text>
+  
+  <text x="150" y="100" text-anchor="middle" font-size="6.5" fill="#1f3a5f">20 ft front yard</text>
+  <text x="150" y="392" text-anchor="middle" font-size="6.5" fill="#1f3a5f">20 ft rear yard</text>
+  <text x="80" y="170" font-size="6.2" fill="#1f3a5f" transform="rotate(-90 80 170)">10 ft side yard</text>
+  <text x="226" y="200" font-size="6.2" fill="#1f3a5f" transform="rotate(-90 226 200)">10 ft side yard</text>
+  <text x="62" y="186" font-size="5.6" fill="#b91c1c" font-weight="700">4.7 ft</text>
+  <text x="47" y="250" font-size="6" fill="#111" transform="rotate(-90 47 250)">133.7 ft</text>
+  <text x="256" y="250" font-size="6" fill="#111" transform="rotate(90 256 250)">137.2 ft</text>
+  <text x="150" y="58" text-anchor="middle" font-size="6.5" fill="#111">65.00 ft</text>
+  <text x="150" y="437" text-anchor="middle" font-size="6.5" fill="#111">65.26 ft</text>
+  <rect x="30" y="452" width="240" height="20" fill="#e5e7eb"/><text x="150" y="465" text-anchor="middle" font-size="7" fill="#374151">BACK STREET</text>
+  <text x="150" y="490" text-anchor="middle" font-size="5.8" fill="#6b7280">Positions approximate.</text>
+</svg>

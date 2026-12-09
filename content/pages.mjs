@@ -19,6 +19,13 @@ export const pages = [
     cta: 'study',
     sections: [
       { h: 'What you get', html: `<ul><li><strong>Zoning and site review.</strong> Setbacks, lot coverage, height limits, flood zones and any special district rules that apply to your lot.</li><li><strong>Two to three layouts in 3D,</strong> modelled on your actual house, so you can compare real options side by side.</li><li><strong>A planning-level cost range for each layout,</strong> so you can choose a direction and set a budget.</li><li><strong>A review call</strong> to walk through the options and what each one would take to build.</li></ul>` },
+      { h: 'From two recent studies', html: `<p>Drawings and findings from two real studies. Addresses and names are removed.</p>
+<h3>Study one: a narrow lot with two street fronts</h3>
+<div class="study"><figure><img src="/study/a-lot.svg" alt="Lot diagram showing required yards and the area where a rear addition can be built" loading="lazy"><figcaption>The lot, its required yards and where an addition can go</figcaption></figure><figure><img src="/study/a-opt1.svg" alt="Option one: one-story kitchen wing at the rear" loading="lazy"><figcaption>One-story kitchen wing, about 480 sq ft</figcaption></figure><figure><img src="/study/a-opt2.svg" alt="Option two: two-story rear wing" loading="lazy"><figcaption>Two-story rear wing, about 950 sq ft</figcaption></figure></div>
+<ul><li><strong>The property.</strong> A one-story house in a New Jersey shore town, on a lot about 65 ft wide that runs through to a second street.</li><li><strong>What we found.</strong> The setbacks were not the limit. Paved area was: the driveway and patio had already used most of the hard-surface allowance, so every option had to be measured against it.</li><li><strong>The options.</strong> A one-story kitchen wing at a planning range of about $235,000 to $300,000, a two-story rear wing at about $430,000 to $530,000, and an L-shaped one-story layout in between.</li><li><strong>The outcome.</strong> All options were designed to need no variance. The owners chose a one-story rear wing with a new kitchen and a primary suite.</li></ul>
+<h3>Study two: a corner lot</h3>
+<div class="study two"><figure><img src="/study/b-lot.svg" alt="Corner lot diagram showing the buildable area inside the required yards" loading="lazy"><figcaption>A corner lot: both streets count as front yards</figcaption></figure><figure><img src="/study/b-options.svg" alt="Three addition options located on the lot" loading="lazy"><figcaption>Three places the new bedroom suite could go</figcaption></figure></div>
+<ul><li><strong>The property.</strong> A two-story colonial in central New Jersey on a corner lot of about 100 by 150 ft. The family needed a fourth bedroom.</li><li><strong>What we found.</strong> A corner lot has two front yards, so the front and both sides were already used up. The only real room to build was the rear, or up.</li><li><strong>The options.</strong> A suite over the garage, a one-story suite at the rear, and a two-story rear wing, each modelled in 3D on the house with its own planning cost range.</li><li><strong>What it saved.</strong> The family could compare a smaller project that keeps them in the house against a larger one, before paying for full design.</li></ul>` },
       { h: 'Who it is for', html: `<ul><li>Homeowners adding square footage, a second floor, a dormer or a garage conversion</li><li>Owners of small, corner, sloped or waterfront lots</li><li>Families deciding between renovating and moving</li><li>Buyers and investors who want to know what a property can become before they close</li><li>Anyone who wants contractors to price the same thing</li></ul>` },
       { h: 'How it works', html: `<ol><li><strong>Free consultation.</strong> Thirty minutes to understand the house and what you want from it.</li><li><strong>You send</strong> your property survey if you have one, photos of the house and a short wish list.</li><li><strong>We study the property</strong> and model the layouts.</li><li><strong>Review call.</strong> You see each option in 3D with its cost range and its trade-offs.</li><li><strong>You decide.</strong> Pick a layout, or decide not to build. Both are good outcomes.</li></ol>` },
       { h: 'What it costs', html: `<p><strong>$3,000 for a single-family home, with $1,500 credited toward your design package.</strong> The fee is fixed and agreed before we start, so there is no hourly meter. If you continue with a Concept Design Set or an Interior Design package, half of the study fee comes off it.</p><p>Multi-family, commercial and development properties are quoted on the consultation, because the zoning review is larger.</p>` },
@@ -99,6 +106,7 @@ export const pages = [
       { h: 'What is in an interior design package', html: `<ul><li><strong>Concept and moodboards</strong> that set the direction for color, material and style</li><li><strong>Floor plans and 3D views</strong> of each room</li><li><strong>Photorealistic renderings</strong> so you approve the result before it is built</li><li><strong>Material and finish selections</strong>: flooring, tile, stone, paint, lighting, hardware</li><li><strong>Cabinetry and detail drawings</strong> for kitchens, built-ins and millwork</li><li><strong>A furniture schedule</strong> with every piece listed and sized</li></ul>` },
       { h: 'Rooms and spaces', html: `<ul><li>Kitchens and pantries</li><li>Bathrooms and primary suites</li><li>Basements and lower levels</li><li>Living rooms, dining rooms and whole-house interiors</li><li>Cafes, studios, offices and retail, designed around the brand</li></ul>` },
       { h: 'See it before you build it', html: `<p>Every change made after construction starts costs more than the same decision made on paper. We model your rooms in 3D and render them, so you can change a layout, a stone or a color while it is still free. More on that in <a href="/blog/home-renovation-mistakes-that-cost-the-most/">seven renovation mistakes that cost the most</a>.</p>` },
+      { h: 'Most interior work needs no permit', html: `<p>Paint, flooring, furniture, lighting fixtures and cabinetry are generally cosmetic work in New York City and need no Department of Buildings permit, so an interior project can start right away. See <a href="/interior-design/">how our interior design packages work</a>, including online design for clients anywhere.</p>` },
       { h: 'Design, cabinetry and build from one studio', html: `<p>The design does not stop at a presentation. <a href="/custom-cabinetry/staten-island/">Custom cabinetry</a> is designed, supplied and installed by one team, and we stay with the project through construction with the builder you already have or alongside our trusted contractor partners.</p>` },
       { h: 'Where we work', html: `<p>Across Staten Island, from Tottenville and Great Kills to Todt Hill, Westerleigh, West Brighton and St. George, and elsewhere in New York City, including Brooklyn. Interior design packages can also be produced remotely from measurements and photos.</p>` },
     ],
@@ -159,10 +167,56 @@ export const pages = [
     ],
     related: ['/interior-design/staten-island/', '/feasibility-study/', '/blog/design-partner-for-contractors-win-more-jobs/', '/blog/feasibility-study-before-buying-investment-property/'],
   },
+  {
+    path: '/interior-design/',
+    nav: 'Interior Design',
+    title: 'Interior Design with 3D Renderings | Online & In Person | Studio Visionary',
+    h1: 'Interior design you can see before you buy anything',
+    description: 'Style direction, 3D design and photorealistic renderings for any room, with material selections and a furniture schedule. Online for clients anywhere, in person around New York City and New Jersey.',
+    quick: 'Studio Visionary designs interiors in 3D: you get a style direction, a layout, photorealistic renderings of your actual room, material selections and a furniture schedule. Most interior work needs no permit and no filed drawings, so a project can start this week and be done remotely from measurements and photos.',
+    cta: 'interiors',
+    projects: [P_KITCHEN, P_BASEMENT, P_GOLF],
+    sections: [
+      { h: 'What you get', html: `<ul><li><strong>Style direction.</strong> Moodboards that settle color, material and mood before money is spent.</li><li><strong>A 3D design of your room,</strong> built from your measurements and photos.</li><li><strong>Photorealistic renderings</strong> so you approve the finished look in advance.</li><li><strong>Material and finish selections:</strong> flooring, tile, stone, paint, lighting, hardware.</li><li><strong>A furniture schedule</strong> with every piece listed and sized to fit.</li><li><strong>Cabinetry and detail drawings</strong> where the room needs built-ins or a kitchen.</li></ul>` },
+      { h: 'Three ways to work with us', html: `<ul><li><strong>Style consultation.</strong> A focused session on one room: direction, palette and what to change first.</li><li><strong>Room design in 3D.</strong> One room or a whole floor, designed, rendered and specified, delivered remotely.</li><li><strong>Full interior design.</strong> Every room, every selection, cabinetry, and support through installation or construction.</li></ul><p>Pricing depends on the number of rooms and views, and is quoted on your free consultation.</p>` },
+      { h: 'No permit, no stamp, no waiting', html: `<p>Style guidance, furniture, finishes, lighting fixtures, paint, flooring and cabinetry are design decisions. They generally do not need a building permit or drawings filed by a licensed engineer or architect, so there is no approval queue between you and a finished room. If a project does grow into moving walls, plumbing or structure, we tell you, and that part is handled with the appropriate licensed professionals.</p>` },
+      { h: 'How it works remotely', html: `<ol><li><strong>Free consultation</strong> by video.</li><li><strong>You send</strong> measurements, photos and anything you already love or own.</li><li><strong>Concept.</strong> Moodboards and a layout for your approval.</li><li><strong>3D design and renderings.</strong> You see the room and request changes.</li><li><strong>Final package.</strong> Selections, furniture schedule and drawings, ready to order and install.</li></ol>` },
+      { h: 'Who it is for', html: `<ul><li>Homeowners furnishing a new home or refreshing rooms that never came together</li><li>Renovators who want the kitchen, bath or basement decided before the contractor starts</li><li>Business owners opening a cafe, studio, office or shop</li><li>Builders and investors who need a finished look to sell or lease</li></ul>` },
+    ],
+    faqs: [
+      { q: 'Do I need a permit for interior design work?', a: 'Usually not. Cosmetic work such as paint, flooring, furniture, lighting fixtures and cabinetry generally needs no permit. Moving walls, plumbing, gas or structure does, and your building department has the final say.' },
+      { q: 'Can you design my room without visiting?', a: 'Yes. We work from your measurements and photos, meet by video, and deliver the 3D design, renderings and schedules digitally.' },
+      { q: 'What is the difference between style guidance and full interior design?', a: 'Style guidance sets a direction and a list of changes for one room. Full interior design specifies every finish and piece, includes drawings and renderings, and supports the project through installation.' },
+      { q: 'Will the renderings show my actual room?', a: 'Yes. The 3D model is built to your room\'s dimensions, windows and ceiling height, with the selected materials and furniture.' },
+      { q: 'How much does interior design cost?', a: 'It depends on the number of rooms and rendered views. You receive a fixed quote after a free 30-minute consultation.' },
+    ],
+    related: ['/interior-design/staten-island/', '/custom-cabinetry/staten-island/', '/3d-rendering/', '/work/'],
+  },
+  {
+    path: '/work/',
+    nav: 'Selected Work',
+    title: 'Selected Work: Interiors, Renovations & 3D Rendering | Studio Visionary',
+    h1: 'Selected work',
+    description: 'Recent projects from Studio Visionary: a basement renovation and a kitchen remodel on Staten Island, a golf simulator lounge in Brooklyn, and renderings for a 56-home development.',
+    quick: 'A selection of recent Studio Visionary projects across residential interiors, commercial interiors and development rendering. Each began as a 3D model the client approved before anything was built.',
+    cta: 'interiors',
+    projects: [P_BASEMENT, P_KITCHEN, P_GOLF, P_DEV],
+    sections: [
+      { h: 'Residential interiors', html: `<ul><li><strong>Basement renovation, Staten Island.</strong> 1,400 sq ft. Full interior design and build-out of a finished lower level.</li><li><strong>Kitchen remodel, Staten Island.</strong> 225 sq ft. Full design, custom millwork and visualization.</li></ul>` },
+      { h: 'Commercial and development', html: `<ul><li><strong>Golf simulator lounge, Brooklyn.</strong> 4,500 sq ft. Interior design, branding, 3D modeling and renderings.</li><li><strong>Residential development, California.</strong> 56 homes. 3D modeling and renderings.</li></ul>` },
+      { h: 'How every project starts', html: `<p>Additions and major renovations start with a <a href="/feasibility-study/">Feasibility Study</a>. Interiors start with a concept and a <a href="/interior-design/">3D design of the room</a>. Either way you see it before it is built.</p>` },
+    ],
+    faqs: [
+      { q: 'Do you take both residential and commercial projects?', a: 'Yes. Recent work includes residential kitchens and basements, a commercial lounge and renderings for a residential development.' },
+      { q: 'Can I see more examples?', a: 'Yes. More work and process images are shared on the free consultation, matched to the kind of project you are planning.' },
+    ],
+    related: ['/interior-design/', '/feasibility-study/', '/3d-rendering/', '/custom-cabinetry/staten-island/'],
+  },
 ];
 
 // One-or-two-sentence direct answers shown at the top of each blog post.
 export const quickAnswers = {
+  'home-addition-cost-staten-island-new-jersey': 'For 2027 planning, budget roughly $300 to $500 per square foot for a finished addition in Staten Island and $250 to $400 in New Jersey. Second stories, kitchens, bathrooms and difficult lots cost more.',
   'do-i-need-a-permit-to-renovate-in-nyc': 'Most construction in New York City needs a Department of Buildings permit, filed by a licensed engineer or architect. Painting, plastering, new cabinets, same-location fixture swaps and other cosmetic work generally do not.',
   'what-is-a-feasibility-study-for-a-home-addition': 'A feasibility study checks what your property allows, shows two to three layouts and gives a rough cost for each, before you pay for full design or hire a contractor.',
   'staten-island-home-addition-zoning-guide': 'Before planning a Staten Island addition, look up four things for your lot: the zoning district, any special district, the flood zone, and whether it is a corner or narrow lot. Together they decide how big and where you can build.',

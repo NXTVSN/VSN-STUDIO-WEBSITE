@@ -95,7 +95,7 @@ const SERVICES: { id: string; category: string; desc: string; tag?: string; href
   {
     id: '03',
     category: 'Interior Design',
-    href: '/interior-design/staten-island/',
+    href: '/interior-design/',
     desc: 'Moodboards, renderings, material selections, cabinetry and detail drawings, and a furniture schedule for a complete, buildable interior.'
   },
   {
@@ -1022,7 +1022,8 @@ export default function App() {
             <a href="/feasibility-study/" className="hover:text-white transition-colors">Feasibility Study</a>
             <a href="/home-additions/staten-island/" className="hover:text-white transition-colors">Home Additions, Staten Island</a>
             <a href="/home-additions/new-jersey/" className="hover:text-white transition-colors">Home Additions, New Jersey</a>
-            <a href="/interior-design/staten-island/" className="hover:text-white transition-colors">Interior Design</a>
+            <a href="/interior-design/" className="hover:text-white transition-colors">Interior Design</a>
+            <a href="/work/" className="hover:text-white transition-colors">Selected Work</a>
             <a href="/custom-cabinetry/staten-island/" className="hover:text-white transition-colors">Custom Cabinetry</a>
             <a href="/3d-rendering/" className="hover:text-white transition-colors">3D Rendering</a>
           </nav>
