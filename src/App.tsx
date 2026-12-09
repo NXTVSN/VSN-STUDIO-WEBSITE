@@ -371,6 +371,7 @@ export default function App() {
             <button onClick={() => scrollTo('projects')} className="hover:text-white/60 transition-colors hidden md:block">PROJECTS</button>
             <a href="/services/" className="hover:text-white/60 transition-colors hidden md:block">SERVICES</a>
             <a href="/blog/" className="hover:text-white/60 transition-colors hidden md:block">BLOG</a>
+            <button onClick={() => scrollTo('guide')} className="text-[#86A3D6] hover:text-white transition-colors hidden md:block">FREE GUIDES</button>
             <button onClick={() => scrollTo('about')} className="hover:text-white/60 transition-colors hidden md:block">ABOUT</button>
             <button onClick={() => scrollTo('gallery')} className="hover:text-white/60 transition-colors hidden md:block">OUR WORK</button>
             <button 
@@ -416,6 +417,7 @@ export default function App() {
               </button>
               <a href="/services/" className="text-left text-white/70 hover:text-white transition-colors">SERVICES</a>
               <a href="/blog/" className="text-left text-white/70 hover:text-white transition-colors">BLOG</a>
+              <button onClick={() => { scrollTo('guide'); setIsMobileMenuOpen(false); }} className="text-left text-[#86A3D6] hover:text-white transition-colors">FREE GUIDES</button>
               <button 
                 onClick={() => { scrollTo('about'); setIsMobileMenuOpen(false); }} 
                 className="text-left text-white/70 hover:text-white transition-colors"
