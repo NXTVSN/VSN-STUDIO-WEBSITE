@@ -234,7 +234,17 @@ const loadImagesFromDB = async (): Promise<Record<string, string>> => {
 };
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  // Play the intro only on the first visit of a session or on a refresh, not when returning home from another page.
+  const [isLoading, setIsLoading] = useState(() => {
+    try {
+      const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      const seen = sessionStorage.getItem('sv-intro') === '1';
+      sessionStorage.setItem('sv-intro', '1');
+      return !seen || nav?.type === 'reload';
+    } catch {
+      return true;
+    }
+  });
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeService, setActiveService] = useState(0);
   const [time, setTime] = useState(new Date().toLocaleTimeString('en-US', { hour12: false }));
@@ -270,6 +280,13 @@ export default function App() {
     // Links like /#guide or /#services from the blog: scroll there once the page is visible.
     const id = window.location.hash.slice(1);
     if (id) window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 300);
+  }, []);
+  // When the intro is skipped, still honour links like /#guide.
+  useEffect(() => {
+    if (isLoading) return;
+    const id = window.location.hash.slice(1);
+    if (id) window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 100);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [isProjectStarterOpen, setIsProjectStarterOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
